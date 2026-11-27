@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism</title>
+<meta name="description" content="Prism is a small mod for the Discord iPhone app: themes and plugins that are easy to build and safe to share.">
+<style>
+  :root {
+    /* Recoloured by the theme picker; defaults are Rosé Pine. */
+    --bg: #191724; --secondary: #1f1d2e; --tertiary: #14121f; --raised: #26233a;
+    --text: #e0def4; --muted: #908caa; --accent: #c4a7e7; --link: #9ccfd8; --border: #2a2740;
+    --page: #0f0f12; --ink: #ececf1; --dim: #9a9aa6; --line: #24242b; --card: #16161b;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  a:hover { color: #fff; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: .2px; text-decoration: none; }
+  .brand svg { width: 22px; height: 22px; }
+  nav a { color: var(--dim); text-decoration: none; margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+
+  h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.08; letter-spacing: -.02em; margin: 56px 0 18px; max-width: 16ch; }
+  .lede { font-size: 20px; color: var(--dim); max-width: 56ch; margin: 0 0 28px; }
+  .tag { display: inline-block; font-size: 13px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; }
+  h2 { font-size: 28px; letter-spacing: -.01em; margin: 0 0 8px; }
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  section > p.sub { color: var(--dim); margin: 0 0 28px; max-width: 60ch; }
+
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pillar { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .pillar .n { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .pillar h3 { margin: 6px 0 8px; font-size: 19px; }
+  .pillar p { margin: 0 0 14px; color: var(--dim); font-size: 15.5px; }
+  .status { font-size: 13px; color: var(--ink); }
+  .status::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; background: #5fd08a; vertical-align: 1px; }
+  .status.planned::before { background: #e0b354; }
+
+  /* Theme preview: a small mock of the app in the selected palette. */
+  .themes { display: grid; grid-template-columns: 1fr 240px; gap: 24px; align-items: start; }
+  .mock { display: flex; height: 300px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--bg); transition: background .25s; }
+  .mock * { transition: background .25s, border-color .25s, color .25s; }
+  .rail { width: 56px; background: var(--tertiary); padding: 14px 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .rail i { width: 32px; height: 32px; border-radius: 50%; background: var(--raised); }
+  .rail i:first-child { border-radius: 11px; background: var(--accent); }
+  .list { width: 150px; background: var(--secondary); padding: 16px 14px; }
+  .list b { display: block; color: var(--text); font-size: 14px; margin-bottom: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .list span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 13.5px; padding: 5px 8px; border-radius: 7px; }
+  .list span.on { background: var(--raised); color: var(--text); }
+  .chat { flex: 1; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+  .msg { display: flex; gap: 10px; margin-bottom: 14px; }
+  .msg i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); opacity: .85; }
+  .msg div { min-width: 0; }
+  .msg b { color: var(--text); font-size: 13.5px; }
+  .msg p { margin: 1px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+  .msg p a { color: var(--link); }
+  .box { border: 1px solid var(--border); background: var(--raised); color: var(--muted); border-radius: 999px; padding: 7px 14px; font-size: 13px; }
+  .picker { display: flex; flex-direction: column; gap: 8px; }
+  .picker button {
+    all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+    border: 1px solid var(--line); border-radius: 10px; font-size: 15px; color: var(--dim);
+  }
+  .picker button:hover { color: var(--ink); }
+  .picker button[aria-pressed="true"] { color: var(--ink); border-color: #4a4a57; background: var(--card); }
+  .picker button:focus-visible { outline: 2px solid #8a8af0; outline-offset: 2px; }
+  .picker i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); }
+
+  .plugins { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .plugin { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--card); }
+  .plugin b { display: block; }
+  .plugin span { color: var(--dim); font-size: 15px; }
+
+  .build { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .build h3 { margin: 0 0 6px; font-size: 17px; }
+  .build p { margin: 0 0 12px; color: var(--dim); font-size: 15.5px; }
+  pre {
+    margin: 0; background: #0b0b0e; border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+    font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #c9c9d6; overflow-x: auto;
+  }
+  pre .k { color: #9fb6ff; } pre .s { color: #b5d99c; } pre .c { color: #6f6f7d; }
+
+  .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .facts li { padding-left: 18px; position: relative; color: var(--dim); max-width: 66ch; }
+  .facts li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 1px; background: var(--dim); }
+  .facts strong { color: var(--ink); font-weight: 600; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--dim); font-size: 14px; }
+
+  @media (max-width: 760px) {
+    .pillars, .plugins, .build, .themes { grid-template-columns: 1fr; }
+    .picker { flex-direction: row; flex-wrap: wrap; }
+    nav a:not(:last-child) { display: none; }
+    .list { width: 118px; }
+    section { padding: 48px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mock, .mock * { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top" aria-label="Prism">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.6 22.2 20.6H1.8L12 2.6Zm0 5.8-5.2 9.2h10.4L12 8.4Z"/></svg>
+      Prism
+    </a>
+    <nav>
+      <a href="#themes">Themes</a>
+      <a href="#plugins">Plugins</a>
+      <a href="#build">Build</a>
+      <a href="#honest">The fine print</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <span class="tag">For the Discord iPhone app · early and invite-only</span>
+    <h1>A Discord mod you can build for, and hand to a friend.</h1>
+    <p class="lede">Prism adds themes and small plugins to Discord. It never touches your login, it only acts when you tap, and making something for it takes an afternoon, not a toolchain.</p>
+
+    <section id="pillars">
+      <h2>What Prism is for</h2>
+      <p class="sub">Three things it's built around, and where each one stands today.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="n">01</div>
+          <h3>Easy to build for</h3>
+          <p>A theme is ten colours in one file. A plugin is two files you can write by hand. Prism can record what's on screen so you know what to change.</p>
+          <div class="status">Available now</div>
+        </div>
+        <div class="pillar">
+          <div class="n">02</div>
+          <h3>Safe to give to a friend</h3>
+          <p>No tokens, no passwords, nothing sent on your behalf. Every plugin in the store is read before it's listed, and Prism switches plugins off by itself if one breaks Discord.</p>
+          <div class="status">Available now</div>
+        </div>
+        <div class="pillar">
+          <div class="n">03</div>
+          <h3>One Prism everywhere</h3>
+          <p>The same themes and plugin choices on your phone and your computer, set up once. This needs a desktop version, which doesn't exist yet.</p>
+          <div class="status planned">Planned</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="themes">
+      <h2>Themes</h2>
+      <p class="sub">Five to start with, each recolouring the whole app. Pick one to see it.</p>
+      <div class="themes">
+        <div class="mock" aria-label="Preview of the selected theme" role="img">
+          <div class="rail"><i></i><i></i><i></i><i></i></div>
+          <div class="list">
+            <b>The Workshop</b>
+            <span class="on"># welcome</span><span># general</span><span># screenshots</span><span># music</span>
+          </div>
+          <div class="chat">
+            <div>
+              <div class="msg"><i></i><div><b>Juniper</b><p>Finished the palette last night.</p></div></div>
+              <div class="msg"><i></i><div><b>Ash</b><p>Looks great on my phone. <a>See the guide</a></p></div></div>
+            </div>
+            <div class="box">Message #welcome</div>
+          </div>
+        </div>
+        <div class="picker" id="picker"></div>
+      </div>
+    </section>
+
+    <section id="plugins">
+      <h2>Plugins</h2>
+      <p class="sub">Installed with one tap from inside Discord's settings. Each one can be switched off or removed at any time.</p>
+      <div class="plugins">
+        <div class="plugin"><b>Member Count</b><span>Online and total members next to a server's name.</span></div>
+        <div class="plugin"><b>Declutter</b><span>Hide the gift button, nameplates, avatar decorations, profile effects and server tags.</span></div>
+        <div class="plugin"><b>Read All</b><span>One button to mark everything as read. Only runs when you tap it.</span></div>
+        <div class="plugin"><b>Custom Font</b><span>Swap Discord's font for one built into iOS.</span></div>
+        <div class="plugin"><b>Text Size</b><span>Make text bigger or smaller.</span></div>
+        <div class="plugin"><b>Text Tint</b><span>Give uncoloured text an accent colour.</span></div>
+      </div>
+    </section>
+
+    <section id="build">
+      <h2>Build for it</h2>
+      <p class="sub">No build tools needed. Add your files to the store folder, with your name in <code>authors</code>, and they show up in the app with credit.</p>
+      <div class="build">
+        <div>
+          <h3>A theme</h3>
+          <p>Ten colours. No code.</p>
+<pre>{
+  <span class="k">"id"</span>: <span class="s">"my-theme"</span>,
+  <span class="k">"name"</span>: <span class="s">"My Theme"</span>,
+  <span class="k">"version"</span>: <span class="s">"1.0.0"</span>,
+  <span class="k">"authors"</span>: [<span class="s">"You"</span>],
+  <span class="k">"palette"</span>: {
+    <span class="k">"bg"</span>: <span class="s">"#1e1e2e"</span>,
+    <span class="k">"text"</span>: <span class="s">"#cdd6f4"</span>,
+    <span class="k">"accent"</span>: <span class="s">"#cba6f7"</span>,
+    <span class="c">… seven more</span>
+  }
+}</pre>
+          <p style="margin-top:12px"><a href="https://github.com/adynt8/prism-builds/blob/main/themes/README.md">Theme guide</a></p>
+        </div>
+        <div>
+          <h3>A plugin</h3>
+          <p>One small script and a description file.</p>
+<pre><span class="k">var</span> __prismPlugin = { default: {
+  start(api) {
+    <span class="c">// Hide a part of Discord by name</span>
+    api.ui.hideComponent(<span class="s">"Nameplate"</span>);
+
+    <span class="c">// Restyle every piece of text</span>
+    api.ui.addTextTransform((props) =&gt;
+      ({ ...props, style: [props.style,
+         { letterSpacing: 0.4 }] }));
+  }
+} };</pre>
+          <p style="margin-top:12px"><a href="https://github.com/adynt8/prism-builds/blob/main/plugins/README.md">Plugin guide</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="honest">
+      <h2>The fine print</h2>
+      <p class="sub">Read this before you ask for it.</p>
+      <ul class="facts">
+        <li><strong>It breaks Discord's Terms of Service.</strong> Modifying the app can get an account suspended. Bans for cosmetic mods are rare, but nobody can promise it won't happen to you.</li>
+        <li><strong>iPhone only, and it's sideloaded.</strong> You patch your own copy of Discord and install it with SideStore or AltStore. Prism never hands out a ready-made app.</li>
+        <li><strong>Discord updates mean patching again.</strong> Prism's own themes and plugins update themselves; the Discord app underneath doesn't.</li>
+        <li><strong>It's early.</strong> It has been tested on one version of Discord, by a handful of people.</li>
+        <li><strong>What it will never do:</strong> read or send your token or password, send messages for you, or run anything by itself.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Prism is an independent project. It is not affiliated with, endorsed by or supported by Discord.
+  </footer>
+</div>
+
+<script>
+  // The real palettes Prism ships (themes/*.json in the project).
+  var THEMES = [
+    { name: "Rosé Pine", p: { bg: "#191724", secondary: "#1f1d2e", tertiary: "#14121f", raised: "#26233a", text: "#e0def4", muted: "#908caa", accent: "#c4a7e7", link: "#9ccfd8", border: "#2a2740" } },
+    { name: "Catppuccin Mocha", p: { bg: "#1e1e2e", secondary: "#181825", tertiary: "#11111b", raised: "#313244", text: "#cdd6f4", muted: "#a6adc8", accent: "#cba6f7", link: "#89b4fa", border: "#45475a" } },
+    { name: "Nord", p: { bg: "#2e3440", secondary: "#2a2f3a", tertiary: "#242933", raised: "#3b4252", text: "#eceff4", muted: "#a3adbf", accent: "#88c0d0", link: "#81a1c1", border: "#434c5e" } },
+    { name: "Dracula", p: { bg: "#282a36", secondary: "#21222c", tertiary: "#191a21", raised: "#44475a", text: "#f8f8f2", muted: "#a9abb9", accent: "#bd93f9", link: "#8be9fd", border: "#44475a" } },
+    { name: "Midnight", p: { bg: "#000000", secondary: "#060608", tertiary: "#000000", raised: "#131318", text: "#ececf1", muted: "#8e8e99", accent: "#8b7bff", link: "#7fa8ff", border: "#1d1d24" } }
+  ];
+  var picker = document.getElementById("picker");
+  function select(index) {
+    var p = THEMES[index].p;
+    Object.keys(p).forEach(function (k) { document.documentElement.style.setProperty("--" + k, p[k]); });
+    Array.prototype.forEach.call(picker.children, function (b, i) { b.setAttribute("aria-pressed", i === index ? "true" : "false"); });
+  }
+  THEMES.forEach(function (t, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    var dot = document.createElement("i");
+    dot.style.background = t.p.accent;
+    b.appendChild(dot);
+    b.appendChild(document.createTextNode(t.name));
+    b.addEventListener("click", function () { select(i); });
+    picker.appendChild(b);
+  });
+  select(0);
+</script>
+</body>
+</html>
