@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prism</title>
-<meta name="description" content="Prism is a mod for the Discord iPhone app. Themes and small plugins, made to be easy to build and safe to share.">
+<meta name="description" content="Themes and plugins for the Discord app on iPhone.">
 <style>
   html { -webkit-text-size-adjust: 100%; }
   body {
@@ -28,12 +28,6 @@
   .row p { margin: 0 0 14px; }
   .row p:last-child { margin-bottom: 0; }
   .note { color: #6b675d; font-size: 16px; }
-
-  ol.reasons { margin: 0; padding: 0; list-style: none; counter-reset: r; }
-  ol.reasons li { counter-increment: r; padding: 0 0 20px 34px; position: relative; }
-  ol.reasons li:last-child { padding-bottom: 0; }
-  ol.reasons li::before { content: counter(r) "."; position: absolute; left: 0; font-style: italic; }
-  ol.reasons b { font-weight: 700; }
 
   table { border-collapse: collapse; width: 100%; }
   td { vertical-align: top; padding: 7px 0; border-bottom: 1px dotted #a9a394; }
@@ -66,22 +60,22 @@
 <div class="page">
 
   <h1>Prism</h1>
-  <p class="intro">A mod for the Discord app on iPhone. It adds themes and a few small plugins, and I made it for myself and some friends.</p>
-  <p class="aside">Early, and invite-only for now.</p>
+  <p class="intro">Themes and plugins for the Discord app on iPhone.</p>
+  <p class="aside">Not released yet. Currently tested on Discord 355.</p>
 
   <div class="row">
-    <h2 class="label">Why this one</h2>
-    <ol class="reasons">
-      <li><b>You can make things for it.</b> A theme is ten colours in a text file. A plugin is two files you can write by hand. There is a switch in the settings that records what Discord puts on screen, so you can find the part you want to change.</li>
-      <li><b>I'd install it for a friend.</b> It never reads your password or token and never sends anything as you. I read every plugin before it goes in the list. If one breaks Discord twice in a row, Prism turns plugins off and tells you.</li>
-      <li><b>The same on your phone and your computer.</b> That's the plan. There's no desktop version yet, so today this one is only a promise.</li>
-    </ol>
+    <h2 class="label">About</h2>
+    <div>
+      <p>Prism changes how Discord looks. It doesn't read your password or token, and it doesn't send anything as you.</p>
+      <p>Plugins come from one list, and each one is read by a person before it goes in. If a plugin crashes Discord two launches running, Prism starts the next one with plugins off and tells you which were on.</p>
+      <p>A desktop version that shares your themes and plugins with your phone is planned. It doesn't exist yet.</p>
+    </div>
   </div>
 
   <div class="row">
     <h2 class="label">Themes</h2>
     <div>
-      <p>Five so far. A theme recolours the whole app while Discord is set to dark.</p>
+      <p>Five so far. They apply when Discord's own appearance is set to dark.</p>
       <div class="swatches" id="swatches"></div>
     </div>
   </div>
@@ -91,20 +85,20 @@
     <div>
       <table>
         <tr><td>Member Count</td><td>Online and total members beside a server's name.</td></tr>
-        <tr><td>Declutter</td><td>Hides the gift button, nameplates, avatar decorations, profile effects and server tags. Each has its own switch.</td></tr>
-        <tr><td>Read All</td><td>A button that marks everything as read. It does nothing until you press it.</td></tr>
+        <tr><td>Declutter</td><td>Hides the gift button, nameplates, avatar decorations, profile effects, server tags. One switch each.</td></tr>
+        <tr><td>Read All</td><td>Marks everything as read when you press its button.</td></tr>
         <tr><td>Custom Font</td><td>Swaps Discord's font for one that comes with iOS.</td></tr>
         <tr><td>Text Size</td><td>Bigger or smaller text.</td></tr>
         <tr><td>Text Tint</td><td>An accent colour for text that has none.</td></tr>
       </table>
-      <p class="note" style="margin-top:14px">You install them from a list inside Discord's settings.</p>
+      <p class="note" style="margin-top:14px">Installed from Discord's settings, under Prism.</p>
     </div>
   </div>
 
   <div class="row">
-    <h2 class="label">Making your own</h2>
+    <h2 class="label">Make one</h2>
     <div>
-      <p>This is a whole theme, minus seven more colours:</p>
+      <p>A theme is ten colours in a JSON file. Three of them:</p>
 <pre>{
   "id": "my-theme",
   "name": "My Theme",
@@ -116,23 +110,30 @@
     "accent": "#cba6f7"
   }
 }</pre>
-      <p>And this is a plugin that hides nameplates:</p>
+      <p>A plugin is a script and a description file. This one hides nameplates:</p>
 <pre>var __prismPlugin = { default: {
   start(api) {
     api.ui.hideComponent("Nameplate");
   }
 } };</pre>
-      <p>Your name goes in <code>authors</code> and shows next to it in the app. The guides are short: <a href="https://github.com/adynt8/prism-builds/blob/main/themes/README.md">themes</a>, <a href="https://github.com/adynt8/prism-builds/blob/main/plugins/README.md">plugins</a>.</p>
+      <p>Whatever you put in <code>authors</code> is shown beside it in the app. Guides: <a href="https://github.com/adynt8/prism-builds/blob/main/themes/README.md">themes</a>, <a href="https://github.com/adynt8/prism-builds/blob/main/plugins/README.md">plugins</a>.</p>
     </div>
   </div>
 
   <div class="row">
-    <h2 class="label">Before you ask for it</h2>
+    <h2 class="label">Get it</h2>
     <div>
-      <p>Changing the Discord app is against Discord's Terms of Service, and accounts can be suspended for it. That's rare for cosmetic mods, but I can't promise it won't happen to you.</p>
-      <p>It's iPhone only, and you sideload it: you patch your own copy of Discord and install it with SideStore or AltStore. I don't hand out a ready-made app.</p>
-      <p>Themes and plugins update on their own. Discord itself doesn't, so a Discord update means patching again.</p>
-      <p>It has been tested on one version of Discord, by a handful of people.</p>
+      <p>There's no public download yet.</p>
+      <p>When there is, it will be a patch you run on your own copy of Discord, then install with SideStore or AltStore. It will never be a ready-made app.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <h2 class="label">Risks</h2>
+    <div>
+      <p>Modifying the Discord app is against Discord's Terms of Service. Accounts can be suspended for it. For cosmetic mods that's rare, and it still might happen to yours.</p>
+      <p>iPhone only. Sideloaded apps signed with a free Apple ID stop opening after seven days unless they're refreshed.</p>
+      <p>Themes and plugins update on their own. Discord doesn't, and each Discord update means patching again.</p>
     </div>
   </div>
 
