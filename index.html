@@ -29,6 +29,11 @@
   .row p:last-child { margin-bottom: 0; }
   .note { color: #6b675d; font-size: 16px; }
 
+  ol.reasons { margin: 0; padding: 0; list-style: none; counter-reset: r; }
+  ol.reasons li { counter-increment: r; padding: 0 0 18px 34px; position: relative; }
+  ol.reasons li:last-child { padding-bottom: 0; }
+  ol.reasons li::before { content: counter(r) "."; position: absolute; left: 0; font-style: italic; }
+
   table { border-collapse: collapse; width: 100%; }
   td { vertical-align: top; padding: 7px 0; border-bottom: 1px dotted #a9a394; }
   tr:last-child td { border-bottom: 0; }
@@ -68,8 +73,16 @@
     <div>
       <p>Prism changes how Discord looks. It doesn't read your password or token, and it doesn't send anything as you.</p>
       <p>Plugins come from one list, and each one is read by a person before it goes in. If a plugin crashes Discord two launches running, Prism starts the next one with plugins off and tells you which were on.</p>
-      <p>A desktop version that shares your themes and plugins with your phone is planned. It doesn't exist yet.</p>
     </div>
+  </div>
+
+  <div class="row">
+    <h2 class="label">Why this one</h2>
+    <ol class="reasons">
+      <li><b>Easy to use.</b> Everything lives in Discord's own settings. Pick a theme from a list, tap a plugin to install it, and it keeps itself up to date. It's the mod you could set up on a friend's phone and not get a call about.</li>
+      <li><b>Easy to build for.</b> A theme is ten colours in a text file. A plugin is two files. Prism can record what Discord puts on screen, so you can find the part you want to change.</li>
+      <li><b>The same everywhere.</b> A desktop version that shares your themes and plugins with your phone is planned. It doesn't exist yet.</li>
+    </ol>
   </div>
 
   <div class="row">
