@@ -264,6 +264,10 @@ var notes = api.storage.get("notes", "");</pre>
         <li>does something in Discord without a button for the user to press.</li>
       </ul>
       <p class="note">The check reads your code; it isn't a guarantee on its own. A person still reads every script before it's listed.</p>
+
+      <h3>While a script runs</h3>
+      <p>Scripts are off for a user until they turn on "Plugins that run code"; plugins made only of rules always run. Once a script is running, Prism watches it. A script that asks for the user's Discord login, makes a network request, opens a socket or opens a link is refused, stopped at once and can't be turned back on in that version. Searching for the part of Discord that holds the login simply finds nothing.</p>
+      <p>Saving with <code>api.storage</code> and writing with <code>api.logger</code> are fine; they aren't network access.</p>
     </div>
   </div>
 
