@@ -85,6 +85,5 @@
     update();
   });
 
-  $("loader").textContent = "Pillar loader " + LOADER.version;
   update();
 })();

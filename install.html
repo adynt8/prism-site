@@ -22,88 +22,42 @@
   </div>
 
   <h1 class="small">Install Pillar</h1>
-  <p class="intro">Add Pillar to Discord on your iPhone, right here in your browser, or on your Mac with one line.</p>
-  <p class="aside">Your file never leaves this device. &nbsp; <a href="#mac">On a Mac</a></p>
 
   <div class="row">
-    <h2 class="label">You'll need</h2>
-    <div>
-      <ul>
-        <li><b>A decrypted Discord IPA from your own iPhone.</b> An App Store download is encrypted and won't work.</li>
-        <li><b><a href="https://sidestore.io">SideStore</a> or <a href="https://altstore.io">AltStore</a></b> on the iPhone.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="row">
-    <h2 class="label">1. Choose</h2>
-    <div>
-      <label class="drop" id="drop">
-        Choose your Discord IPA
-        <input type="file" id="file" accept=".ipa,application/octet-stream,application/zip">
-      </label>
-      <label class="gap check">
-        <input type="checkbox" id="strip" checked>
-        <span>Remove app extensions (for free Apple IDs)</span>
-      </label>
-    </div>
-  </div>
-
-  <div class="row">
-    <h2 class="label">2. Patch</h2>
-    <div>
-      <button type="button" class="primary" id="go" disabled>Add Pillar</button>
-      <div class="bar" id="bar" hidden><i id="fill"></i></div>
-      <div id="log" role="status" aria-live="polite"></div>
-      <p id="result" class="gap16" hidden><a class="primary" id="save" download>Save the patched IPA</a></p>
-      <p class="note" id="loader"></p>
-    </div>
-  </div>
-
-  <div class="row">
-    <h2 class="label">3. Install</h2>
+    <h2 class="label">iPhone</h2>
     <div>
       <ol class="steps">
-        <li>Open SideStore or AltStore, tap <b>+</b>, and choose the file you just saved (it ends in <code>-Pillar.ipa</code>).</li>
-        <li>Remove the App Store Discord first.</li>
-        <li>Open Discord and sign in as usual. Pillar is under <b>Settings</b>, near the top.</li>
+        <li>Choose your decrypted Discord IPA.
+          <label class="drop" id="drop"><input type="file" id="file" accept=".ipa,application/octet-stream,application/zip" aria-label="Your decrypted Discord IPA"></label>
+        </li>
+        <li><button type="button" class="primary" id="go" disabled>Add Pillar</button>
+          <div class="bar" id="bar" hidden><i id="fill"></i></div>
+          <div id="log" role="status" aria-live="polite"></div>
+          <p id="result" class="gap16" hidden><a class="primary" id="save" download>Save the patched IPA</a></p>
+        </li>
+        <li>Install it with <a href="https://sidestore.io">SideStore</a> or <a href="https://altstore.io">AltStore</a>.</li>
       </ol>
     </div>
   </div>
 
   <div class="row">
-    <h2 class="label">What it changes</h2>
+    <h2 class="label">Mac</h2>
     <div>
-      <ul>
-        <li>Adds one file, <code>Prism.dylib</code>, and tells the app to load it.</li>
-        <li>Lets the Files app see Pillar's folder, so you can read its log.</li>
-        <li>Removes the old signature, because SideStore or AltStore signs the app again as yours.</li>
-        <li>Removes the purchase record that names the Apple ID that downloaded it.</li>
-      </ul>
-      <p class="note">Or use the <a href="https://github.com/adynt8/prism-loader">patch script</a> on a computer.</p>
-    </div>
-  </div>
-
-  <h1 class="small" id="mac">On a Mac</h1>
-
-  <div class="row">
-    <h2 class="label">Install</h2>
-    <div>
-      <p>Open Terminal and paste:</p>
-<pre>curl -fsSL https://getpillar.dev/mac.sh | bash</pre>
-      <p>Discord closes, Pillar installs, and Discord opens again. Pillar is at the bottom of Discord's settings sidebar.</p>
-      <p class="note">To remove it, add <code>-s uninstall</code> to the end. <a href="https://github.com/adynt8/prism-loader/tree/main/desktop">What the script does</a></p>
+      <p>Paste into Terminal:</p>
+<pre class="cmd">curl -fsSL https://getpillar.dev/mac.sh | bash</pre>
     </div>
   </div>
 
   <div class="row">
-    <h2 class="label">What it changes</h2>
+    <h2 class="label">Details</h2>
     <div>
-      <ul>
-        <li>Adds one line to a small loader file Discord keeps in your user folder. The Discord app itself isn't modified.</li>
-        <li>Adds a small background job that puts that line back when Discord updates itself. It never downloads anything.</li>
-        <li>Keeps Pillar's files, log and sign-in in <code>~/Library/Application Support/Prism</code>.</li>
-      </ul>
+      <details class="more">
+        <summary>What it changes, and options</summary>
+        <p><b>iPhone.</b> Your file never leaves this device. Pillar adds one file, <code>Prism.dylib</code>, and tells the app to load it. It lets the Files app see Pillar's folder, removes the old signature (SideStore or AltStore signs the app again as yours), and removes the purchase record that names the Apple ID that downloaded it. An App Store download is encrypted and won't work. Remove the App Store Discord before installing.</p>
+        <label class="check"><input type="checkbox" id="strip" checked> <span>Remove app extensions (needed for free Apple IDs)</span></label>
+        <p>Prefer a computer? Use the <a href="https://github.com/adynt8/prism-loader">patch script</a>.</p>
+        <p><b>Mac.</b> The script quits Discord, adds one line to a small loader file Discord keeps in your user folder, and opens Discord again. The Discord app itself isn't modified. A small background job puts that line back when Discord updates itself; it never downloads anything. To remove Pillar, run the same line ending in <code>bash -s uninstall</code>. <a href="https://github.com/adynt8/prism-loader/tree/main/desktop">Read the script</a>.</p>
+      </details>
     </div>
   </div>
 
