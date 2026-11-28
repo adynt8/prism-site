@@ -73,21 +73,29 @@
     var s = readSession();
     if (!s) return Promise.reject(new Error("Not signed in"));
     if (s.accessToken && s.expiresAt - Date.now() > 60000) return Promise.resolve(s);
-    return call("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: s.refreshToken } }).then(
-      function (reply) {
-        var next = adopt(reply, s);
-        writeSession(next);
-        return next;
-      },
-      function (e) {
-        if (e.status === 400 || e.status === 401 || e.status === 403) {
-          writeSession(null);
-          throw new Error("You've been signed out. Sign in again.");
-        }
-        throw e;
-      },
-    );
+    // One renewal at a time: a refresh token can only be used once, so
+    // requests that start together share the same renewal.
+    if (!renewing) {
+      renewing = call("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: s.refreshToken } }).then(
+        function (reply) {
+          renewing = null;
+          var next = adopt(reply, s);
+          writeSession(next);
+          return next;
+        },
+        function (e) {
+          renewing = null;
+          if (e.status === 400 || e.status === 401 || e.status === 403) {
+            writeSession(null);
+            throw new Error("You've been signed out. Sign in again.");
+          }
+          throw e;
+        },
+      );
+    }
+    return renewing;
   }
+  var renewing = null;
 
   // ------------------------------------------------------------ sign-in
 
