@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Prism</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="site.css">
+<style>
+  .code { display: block; font: 20px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 16px; border: 1px solid #1b1a17; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; background: #fbf8f1; }
+  button.copy { font: inherit; font-size: 18px; margin-top: 16px; padding: 12px 22px; border: 1px solid #1b1a17; background: #1b1a17; color: #f3efe6; cursor: pointer; min-height: 48px; }
+  button.copy:active { opacity: .8; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a class="home" href="./"><img src="logo.svg" alt="">Prism</a>
+  </div>
+
+  <div id="ok" hidden>
+    <h1 class="small">Almost done</h1>
+    <p class="intro">Copy this code, go back to Discord, and paste it into Prism.</p>
+    <div class="row">
+      <h2 class="label">Your code</h2>
+      <div>
+        <span class="code" id="code"></span>
+        <button class="copy" id="copy" type="button">Copy code</button>
+        <p class="note" id="copied" role="status" style="margin-top:14px"></p>
+        <p class="note">In Discord: Settings, then Prism, then Prism account. Paste it under Step 2 and tap Finish signing in. The code works once and only for a few minutes, and only on the phone that started this sign-in.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="bad" hidden>
+    <h1 class="small">That didn't work</h1>
+    <p class="intro" id="why">This page is where Prism's sign-in ends up. There's no sign-in code in the address.</p>
+    <p class="aside">Go back to Discord and tap Continue with Discord again.</p>
+  </div>
+
+  <footer>Prism is an independent project. It isn't affiliated with or endorsed by Discord.</footer>
+</div>
+<script>
+  (function () {
+    var query = new URLSearchParams(location.search);
+    var code = query.get("code") || "";
+    var error = query.get("error_description") || query.get("error") || "";
+    // Take the code out of the address bar and history once it's on the page.
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    if (/^[A-Za-z0-9-]{8,200}$/.test(code)) {
+      document.getElementById("code").textContent = code;
+      document.getElementById("ok").hidden = false;
+      document.getElementById("copy").addEventListener("click", function () {
+        var said = document.getElementById("copied");
+        var done = function () { said.textContent = "Copied. Now go back to Discord."; };
+        var manual = function () { said.textContent = "Couldn't copy by itself. Press and hold the code to copy it."; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, manual);
+        else manual();
+      });
+    } else {
+      if (error) document.getElementById("why").textContent = "Sign-in was cancelled or refused: " + error.slice(0, 200);
+      document.getElementById("bad").hidden = false;
+    }
+  })();
+</script>
+</body>
+</html>
