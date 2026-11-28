@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API · Prism</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="Reference for Prism themes, rules and the plugin API.">
+<meta name="description" content="What a Prism theme or plugin can contain, with an example of each.">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -17,161 +17,224 @@
   </div>
 
   <h1 class="small">API</h1>
-  <p class="intro">Everything a theme or plugin can contain. For a walk-through, start with the <a href="guide.html">guide</a>.</p>
-  <p class="aside">Describes Prism 0.1 on iPhone. More will be added.</p>
+  <p class="intro">What you can put in a theme or plugin, with an example of each.</p>
+  <p class="aside">New here? The <a href="guide.html">guide</a> builds one of each from scratch. This page is for looking things up.</p>
 
   <div class="row">
-    <h2 class="label">Tiers</h2>
+    <h2 class="label">Which file do I need?</h2>
     <div>
       <table>
-        <tr><td>Tier 1</td><td><a href="#theme">Themes</a>. Data only. Portable.</td></tr>
-        <tr><td>Tier 2</td><td><a href="#rules">Rules</a> in a plugin's description file, using <a href="#targets">named parts</a>. Data only. Portable.</td></tr>
-        <tr><td>Tier 3</td><td><a href="#code">Code plugins</a> using the <a href="#api">api object</a>. Per platform.</td></tr>
+        <tr><td>To change colours</td><td>A <a href="#theme">theme file</a>.</td></tr>
+        <tr><td>To hide or restyle things</td><td>A <a href="#plugin">plugin file</a> with <a href="#rules">rules</a>. No code.</td></tr>
+        <tr><td>To do anything else</td><td>A plugin file plus a <a href="#script">script</a>.</td></tr>
       </table>
-      <p class="note" style="margin-top:14px">"Portable" means it doesn't depend on how Discord is built on one platform. A plugin can mix tiers: rules for what they cover, code for the rest.</p>
     </div>
   </div>
 
   <div class="row" id="theme">
-    <h2 class="label">Theme file<br><span class="tier">Tier 1</span></h2>
+    <h2 class="label">Theme file</h2>
     <div>
-      <p><code>themes/&lt;id&gt;.json</code></p>
-      <table class="ref">
-        <tr><td>id</td><td>Letters, numbers, <code>.</code> <code>_</code> <code>-</code>. Must match the file name.</td></tr>
-        <tr><td>name</td><td>Shown in the theme list.</td></tr>
-        <tr><td>version</td><td>Any text. Change it when the colours change.</td></tr>
-        <tr><td>authors</td><td>List of names, shown as credit.</td></tr>
-        <tr><td>description</td><td>Optional. One line.</td></tr>
-        <tr><td>palette</td><td>Ten colours, all required, each <code>#rrggbb</code>: <code>bg</code>, <code>secondary</code>, <code>tertiary</code>, <code>floating</code>, <code>raised</code>, <code>text</code>, <code>muted</code>, <code>accent</code>, <code>link</code>, <code>border</code>.</td></tr>
-        <tr><td>tokens</td><td>Optional. Exact colours for individual Discord colour names, as <code>#rrggbb</code> or <code>#rrggbbaa</code>. These override the palette and are specific to one platform.</td></tr>
-      </table>
-      <p style="margin-top:14px">Prism assigns palette colours to Discord's colour names by what each name describes (a panel, a card, a border, text). Names that carry meaning, such as status, warnings, Nitro and badges, are left alone. To see the names, turn on a theme, use Discord for a moment, then Export diagnostics and open <code>debug/colors.json</code>.</p>
+      <p>One file, <code>themes/harbour.json</code>. Every line here is required except <code>description</code>.</p>
+<pre>{
+  "id": "harbour",
+  "name": "Harbour",
+  "description": "Blue-grey, easy on the eyes.",
+  "version": "1.0.0",
+  "authors": ["Your name"],
+  "palette": {
+    "bg": "#16212b",
+    "secondary": "#121b24",
+    "tertiary": "#0d141b",
+    "floating": "#1f2d3a",
+    "raised": "#1f2d3a",
+    "text": "#e3ecf2",
+    "muted": "#8fa3b3",
+    "accent": "#5fb3c9",
+    "link": "#8fc7ff",
+    "border": "#2a3b4a"
+  }
+}</pre>
+      <ul>
+        <li><code>id</code> must be the same as the file name.</li>
+        <li><code>version</code> can be anything. Change it when you change a colour, so phones know to update.</li>
+        <li>Colours are written <code>#rrggbb</code>. What each of the ten is used for is in the <a href="guide.html">guide</a>.</li>
+      </ul>
     </div>
   </div>
 
-  <div class="row" id="manifest">
-    <h2 class="label">Plugin description file</h2>
+  <div class="row" id="plugin">
+    <h2 class="label">Plugin file</h2>
     <div>
-      <p><code>plugins/&lt;id&gt;.json</code></p>
-      <table class="ref">
-        <tr><td>id</td><td>Letters, numbers, <code>.</code> <code>_</code> <code>-</code>. Must match the file name.</td></tr>
-        <tr><td>name</td><td>Shown in the list.</td></tr>
-        <tr><td>description</td><td>One line.</td></tr>
-        <tr><td>version</td><td>Change it when anything changes. Installed copies update when it differs.</td></tr>
-        <tr><td>authors</td><td>List of names, shown as credit.</td></tr>
-        <tr><td>settings</td><td>Optional. List of <a href="#settings">settings</a>.</td></tr>
-        <tr><td>rules</td><td>Optional. List of <a href="#rules">rules</a>.</td></tr>
-        <tr><td>platforms</td><td>For code plugins: where the script works, e.g. <code>["ios"]</code>.</td></tr>
-        <tr><td>note</td><td>Optional. Text shown under the settings.</td></tr>
-      </table>
-      <p style="margin-top:14px">A plugin needs rules, a script (<code>plugins/&lt;id&gt;.js</code>), or both.</p>
+      <p>One file, <code>plugins/quiet.json</code>. This describes the plugin: its name, its settings, and what it does.</p>
+<pre>{
+  "id": "quiet",
+  "name": "Quiet",
+  "description": "Hides the typing line.",
+  "version": "1.0.0",
+  "authors": ["Your name"],
+  "settings": [ ],
+  "rules": [ ]
+}</pre>
+      <ul>
+        <li><code>id</code> must be the same as the file name.</li>
+        <li><code>settings</code> are the options the user sees. <a href="#settings">Below.</a></li>
+        <li><code>rules</code> are what the plugin does. <a href="#rules">Below.</a></li>
+        <li>If rules aren't enough, add a <a href="#script">script</a> called <code>plugins/quiet.js</code> next to it.</li>
+      </ul>
+    </div>
+  </div>
 
-      <h3 id="settings">Settings</h3>
-      <p>Prism draws these on the plugin's page and stores the values.</p>
-      <table class="ref">
-        <tr><td>key</td><td>Name used to read the value.</td></tr>
-        <tr><td>label</td><td>Shown to the user.</td></tr>
-        <tr><td>description</td><td>Optional. Smaller text under the label.</td></tr>
-        <tr><td>type</td><td><code>"switch"</code> (on or off), <code>"select"</code> (one of several), or <code>"action"</code> (a button).</td></tr>
-        <tr><td>default</td><td>Starting value, for switch and select.</td></tr>
-        <tr><td>options</td><td>For select: a list of <code>{ "label", "value" }</code>. Values are text or numbers.</td></tr>
-      </table>
-      <p style="margin-top:14px">An <code>action</code> has no value. Pressing it calls <code>actions[key]</code> in the plugin's script.</p>
+  <div class="row" id="settings">
+    <h2 class="label">Settings</h2>
+    <div>
+      <p>Each setting is one entry in the <code>settings</code> list. Prism draws it and remembers what the user picked. There are three kinds.</p>
+
+      <h3>A switch</h3>
+<pre>{ "key": "typing", "label": "Hide the typing line",
+  "type": "switch", "default": true }</pre>
+
+      <h3>A choice</h3>
+<pre>{ "key": "colour", "label": "Colour", "type": "select",
+  "default": "#b48cff",
+  "options": [
+    { "label": "Lavender", "value": "#b48cff" },
+    { "label": "Mint", "value": "#7ee2b8" }
+  ] }</pre>
+
+      <h3>A button</h3>
+<pre>{ "key": "clear", "label": "Clear my saved notes",
+  "type": "action" }</pre>
+      <p>A button needs a script. Pressing it runs the function with the same name in the script's <code>actions</code>. <a href="#button">Example.</a></p>
+
+      <p><code>key</code> is the name you use to refer to the setting from a rule or a script. You can add <code>"description"</code> to any of them for a second line of smaller text.</p>
     </div>
   </div>
 
   <div class="row" id="rules">
-    <h2 class="label">Rules<br><span class="tier">Tier 2</span></h2>
+    <h2 class="label">Rules</h2>
     <div>
-      <p>Each rule is an object with one of these, plus an optional <code>when</code>.</p>
-      <table class="ref">
-        <tr><td>hide</td><td>A <a href="#targets">named part</a> to stop showing.</td></tr>
-        <tr><td>show</td><td>A named part to switch on.</td></tr>
-        <tr><td>textStyle</td><td>Style for all text. Allowed: <code>color</code>, <code>fontFamily</code>, <code>fontWeight</code>, <code>fontStyle</code>, <code>letterSpacing</code>, <code>textTransform</code>. A value starting with <code>$</code> is read from the setting of that name.</td></tr>
-        <tr><td>when</td><td>Key of a switch setting. The rule applies only while it's on.</td></tr>
-      </table>
-      <p style="margin-top:14px">A rule naming a part this platform doesn't have is skipped. The rest of the plugin still runs.</p>
+      <p>Each rule is one entry in the <code>rules</code> list and does one thing.</p>
 
-      <h3 id="targets">Named parts</h3>
-      <table class="ref">
-        <tr><td>gift-button</td><td>hide</td><td>The gift button in the message box.</td></tr>
-        <tr><td>nameplates</td><td>hide</td><td>Decorative backgrounds behind names in lists.</td></tr>
-        <tr><td>avatar-decorations</td><td>hide</td><td>Frames and decorations around avatars.</td></tr>
-        <tr><td>profile-effects</td><td>hide</td><td>Animated effects on profiles.</td></tr>
-        <tr><td>server-tags</td><td>hide</td><td>The small server badges next to names.</td></tr>
-        <tr><td>typing-indicator</td><td>hide</td><td>The "someone is typing" line.</td></tr>
-        <tr><td>chat-header-member-count</td><td>show</td><td>Discord's own member count under the channel name.</td></tr>
+      <h3>Hide something</h3>
+<pre>{ "hide": "typing-indicator" }</pre>
+
+      <h3>Hide something only while a switch is on</h3>
+<pre>{ "hide": "typing-indicator", "when": "typing" }</pre>
+      <p><code>when</code> is the <code>key</code> of a switch setting. It works on any rule.</p>
+
+      <h3>Turn on something Discord keeps off</h3>
+<pre>{ "show": "chat-header-member-count" }</pre>
+
+      <h3>Restyle all text</h3>
+<pre>{ "textStyle": { "letterSpacing": 0.5 } }</pre>
+      <p>You can set <code>color</code>, <code>fontFamily</code>, <code>fontWeight</code>, <code>fontStyle</code>, <code>letterSpacing</code> and <code>textTransform</code>.</p>
+
+      <h3>Use the user's choice in a style</h3>
+<pre>{ "textStyle": { "color": "$colour" } }</pre>
+      <p>A value starting with <code>$</code> means "whatever the user picked for that setting". Here it's the <code>colour</code> choice from above.</p>
+
+      <h3 id="targets">What you can hide or show</h3>
+      <p>These are the names rules understand.</p>
+      <table>
+        <tr><td><code>gift-button</code></td><td>The gift button in the message box. Hide.</td></tr>
+        <tr><td><code>nameplates</code></td><td>Decorative backgrounds behind names. Hide.</td></tr>
+        <tr><td><code>avatar-decorations</code></td><td>Frames around avatars. Hide.</td></tr>
+        <tr><td><code>profile-effects</code></td><td>Animated effects on profiles. Hide.</td></tr>
+        <tr><td><code>server-tags</code></td><td>Small server badges next to names. Hide.</td></tr>
+        <tr><td><code>typing-indicator</code></td><td>The "someone is typing" line. Hide.</td></tr>
+        <tr><td><code>chat-header-member-count</code></td><td>A member count under the channel name. Show.</td></tr>
       </table>
-      <p style="margin-top:14px">The list is short because each name has to be mapped by hand and checked. Ask for a part to be added by opening an issue on <a href="https://github.com/adynt8/prism-builds">prism-builds</a>.</p>
+      <p class="note" style="margin-top:14px">Want one that isn't here? Open an issue on <a href="https://github.com/adynt8/prism-builds">prism-builds</a>.</p>
     </div>
   </div>
 
-  <div class="row" id="code">
-    <h2 class="label">Plugin script<br><span class="tier">Tier 3</span></h2>
+  <div class="row" id="script">
+    <h2 class="label">Script</h2>
     <div>
-      <p><code>plugins/&lt;id&gt;.js</code> defines one variable:</p>
+      <p>A script is for what rules can't do. It's one file, <code>plugins/quiet.js</code>, and it always has this shape:</p>
 <pre>var __prismPlugin = { default: {
-  start(api) { },          // switched on
-  stop(api) { },           // optional: switched off
-  actions: {               // optional: buttons
-    doThing(api) { }
+  start(api) {
+    // runs when the plugin is switched on
   }
 } };</pre>
-      <p>Everything done through <code>api</code> is undone when the plugin stops, whether or not you write <code>stop</code>. <code>start</code> may return a promise. After any wait, check <code>api.active</code> before doing more.</p>
+      <p>Everything you do goes through <code>api</code>. When the plugin is switched off, Prism undoes all of it for you. When a setting changes, Prism restarts the plugin.</p>
+      <p>Scripts are written for one platform. Add <code>"platforms": ["ios"]</code> to the plugin file so people know where it works.</p>
+
+      <h3>Read a setting</h3>
+<pre>var colour = api.setting("colour");</pre>
+
+      <h3>Hide or show a part of Discord</h3>
+<pre>api.ui.hide("gift-button");
+api.ui.show("chat-header-member-count");</pre>
+      <p>The same names as <a href="#targets">in rules</a>.</p>
+
+      <h3>Change all text</h3>
+<pre>api.ui.addTextTransform(function (props) {
+  return Object.assign({}, props, {
+    style: [props.style, { letterSpacing: 0.5 }]
+  });
+});</pre>
+      <p>Your function is given each piece of text as it's about to be drawn, and returns what it should be instead. <code>props.children</code> is the text itself, and <code>props.style</code> is how it looks.</p>
+
+      <h3>Show a message</h3>
+<pre>api.ui.alert("Quiet", "All done.");</pre>
+
+      <h3 id="button">Run something when a button is pressed</h3>
+<pre>var __prismPlugin = { default: {
+  actions: {
+    clear(api) {
+      api.storage.delete("notes");
+      api.ui.alert("Quiet", "Notes cleared.");
+    }
+  }
+} };</pre>
+      <p><code>clear</code> matches the <code>key</code> of the button setting.</p>
+
+      <h3>Remember something</h3>
+<pre>api.storage.set("notes", "hello");
+var notes = api.storage.get("notes", "");</pre>
+      <p>Saved on the phone, separately for each plugin. The second value in <code>get</code> is what you get back if nothing was saved.</p>
+
+      <h3>Write to the log</h3>
+<pre>api.logger.info("Started with colour", colour);</pre>
+      <p>Lines go to <code>prism.log</code> in the Prism folder on the phone, which is where to look when something isn't working.</p>
     </div>
   </div>
 
-  <div class="row" id="api">
-    <h2 class="label">The api object</h2>
+  <div class="row" id="advanced">
+    <h2 class="label">Advanced</h2>
     <div>
-      <h3>Basics</h3>
-      <table class="ref">
-        <tr><td>api.setting(key)</td><td>Current value of a setting, or its default.</td></tr>
-        <tr><td>api.storage</td><td>The plugin's own saved data: <code>get(key, fallback)</code>, <code>set(key, value)</code>, <code>delete(key)</code>, <code>all()</code>. Loaded before <code>start</code> runs.</td></tr>
-        <tr><td>api.logger</td><td><code>info</code>, <code>warn</code>, <code>error</code>, <code>debug</code>. Lines go to <code>Prism/prism.log</code> on the phone.</td></tr>
-        <tr><td>api.active</td><td><code>false</code> once the plugin has stopped.</td></tr>
-        <tr><td>api.id, api.manifest</td><td>The plugin's id and its description file.</td></tr>
-      </table>
+      <p>Most plugins never need this section. These reach into Discord directly, so they depend on one version of Discord and can break when it updates.</p>
 
-      <h3>Screen: portable</h3>
-      <table class="ref">
-        <tr><td>api.ui.hide(name)</td><td>Hide a <a href="#targets">named part</a>. Throws if the name is unknown here.</td></tr>
-        <tr><td>api.ui.show(name)</td><td>Switch on a named part.</td></tr>
-        <tr><td>api.ui.targets()</td><td>The named parts this platform has, with what each allows.</td></tr>
-        <tr><td>api.ui.alert(title, text)</td><td>A system alert.</td></tr>
-      </table>
+      <h3>Change one specific part of Discord</h3>
+<pre>api.ui.addPropsTransform("GuildChannelHeader", function (props) {
+  return Object.assign({}, props, { isGuildMemberCountVisible: true });
+});
 
-      <h3>Screen: this platform only</h3>
-      <table class="ref">
-        <tr><td>api.ui.addTextTransform(fn)</td><td><code>fn(props)</code> runs for every piece of text as it's created. Return new props; don't change the ones you're given.</td></tr>
-        <tr><td>api.ui.flatStyle(props)</td><td>The text's style as one object.</td></tr>
-        <tr><td>api.ui.addPropsTransform(component, fn)</td><td>The same, for one of Discord's components by name.</td></tr>
-        <tr><td>api.ui.hideComponent(component)</td><td>Stop one of Discord's components from showing, by name.</td></tr>
-      </table>
-      <p style="margin-top:14px" class="note">Component names come from Record screens (see the <a href="guide.html">guide</a>). They differ between platforms and can change with a Discord update.</p>
+api.ui.hideComponent("Nameplate");</pre>
+      <p>The names are Discord's own. Find them with Record screens, as described in the <a href="guide.html">guide</a>.</p>
 
-      <h3>Discord's internals: this platform only</h3>
-      <table class="ref">
-        <tr><td>api.metro.find(filter)</td><td>First loaded module matching the filter, or nothing.</td></tr>
-        <tr><td>api.metro.findAll(filter)</td><td>All of them.</td></tr>
-        <tr><td>api.metro.waitFor(filter)</td><td>A promise for the first match, now or when it loads.</td></tr>
-        <tr><td>api.metro.subscribe(filter, fn)</td><td>Call <code>fn</code> for each matching module as it loads.</td></tr>
-        <tr><td>api.filters.byProps(...names)</td><td>Modules that have all these properties.</td></tr>
-        <tr><td>api.filters.byStoreName(name)</td><td>One of Discord's data stores, e.g. <code>"GuildMemberCountStore"</code>.</td></tr>
-        <tr><td>api.filters.byName(name)</td><td>A function by its name.</td></tr>
-        <tr><td>api.filters.byDisplayName(name)</td><td>A component by its display name.</td></tr>
-        <tr><td>api.patcher.before(obj, name, fn)</td><td>Run <code>fn(args)</code> before a function. Return a list to replace its arguments.</td></tr>
-        <tr><td>api.patcher.after(obj, name, fn)</td><td>Run <code>fn(args, result)</code> after. Return a value to replace the result.</td></tr>
-        <tr><td>api.patcher.instead(obj, name, fn)</td><td>Run <code>fn(args, original)</code> in its place.</td></tr>
-      </table>
-      <p style="margin-top:14px">A filter can also be any function that takes a module and returns true or false. If a patch throws, Prism logs it and carries on with the original behaviour.</p>
+      <h3>Read Discord's data</h3>
+<pre>var counts = api.metro.find(api.filters.byStoreName("GuildMemberCountStore"));
+var members = counts.getMemberCount(serverId);</pre>
+      <p><code>find</code> gives you nothing if that part of Discord hasn't loaded yet. <code>api.metro.waitFor(filter)</code> waits for it instead. <code>api.filters.byProps("a", "b")</code> finds a piece of Discord by the names of things it contains.</p>
+
+      <h3>Run your code around one of Discord's functions</h3>
+<pre>api.patcher.after(thing, "render", function (args, result) {
+  return result;   // or something else to use instead
+});</pre>
+      <p><code>before</code> runs first and can change the arguments. <code>after</code> can change the result. <code>instead</code> replaces the function and is given the original to call. If your code throws, Prism logs it and Discord carries on as normal.</p>
+
+      <h3>After waiting for something</h3>
+<pre>if (!api.active) return;</pre>
+      <p>If your script waits (for data to load, say), the plugin might have been switched off in the meantime. Check before doing more.</p>
     </div>
   </div>
 
   <div class="row">
     <h2 class="label">What isn't here</h2>
     <div>
-      <p>There is no way to get the user's token, and no helper for sending messages or making requests as the user. Plugins that work around that aren't listed.</p>
+      <p>There is no way to get the user's token, and nothing for sending messages or acting as the user. Plugins that work around that aren't listed.</p>
     </div>
   </div>
 
