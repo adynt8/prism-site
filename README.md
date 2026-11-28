@@ -1,0 +1,12 @@
+# prism-site
+
+The Prism website: the front page, the guide to making themes and plugins,
+and the API page. Plain HTML and one stylesheet, no build step.
+
+It's served with GitHub Pages from the root of `main`
+(Settings → Pages → Deploy from a branch → `main`, `/ (root)`).
+
+To look at it locally, open `index.html` in a browser.
+
+When a named part is added to Prism's dictionary (`src/targets.ts` in
+`adynt8/prism`), add it to the list in `api.html` too.
