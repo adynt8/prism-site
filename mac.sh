@@ -13,11 +13,11 @@
 set -euo pipefail
 
 main() {
-  local commit="9eee91fa09a86f611ddf5a26903ae75b79a1774a"
+  local commit="bb9643ce893b7cbc774c4811bd38cdf92d2e478f"
   local base="https://raw.githubusercontent.com/adynt8/prism-loader/$commit"
   local files=(
-    "desktop/install.sh 7cc98fc062f70e5aeb513533dc790a32c049cd71ffe365a385f0386c315b1895"
-    "desktop/main.js d90e3e39602b065a72b5bd48fa22d92cb334ca362f793f3535051a427a08327d"
+    "desktop/install.sh f2e26324c3390e701308754a7e41f9c8b997027a0910e9a97eaefde79867ee20"
+    "desktop/main.js 6682b5acbec104fbf6ba2ddb8384e995d479d96b70336921f2444c27919e8460"
     "desktop/preload.js d8da54d54410a5ecbb54327dcb050f674d8e9be9e37da183d42e22fec85593db"
     "desktop/verify.js 3ff2642fec749d09715611061db70b9f3600fe606f11b3bba1d07628a9d987d1"
     "signing-keys.txt 0444e5245d56a82d36ac1e08b61d9f798c95930a409d0a379416b677673abab7"
@@ -51,9 +51,11 @@ main() {
   # and open it again afterwards.
   local reopen=()
   if [ "$action" != "status" ] && [ "$(uname -s)" = "Darwin" ]; then
+    # Checked by process, not by asking macOS about each app by name: asking
+    # about one that isn't installed can pop up a "Where is it?" dialog.
     local app
     for app in "Discord" "Discord PTB" "Discord Canary"; do
-      if [ "$(osascript -e "application \"$app\" is running" 2>/dev/null)" = "true" ]; then
+      if pgrep -xq "$app"; then
         echo "Quitting $app"
         osascript -e "tell application \"$app\" to quit" >/dev/null 2>&1 || true
         reopen+=("$app")
@@ -61,8 +63,8 @@ main() {
     done
     if [ ${#reopen[@]} -gt 0 ]; then
       local i
-      for i in $(seq 1 20); do
-        pgrep -f "/Discord( PTB| Canary)?.app/Contents/MacOS/" >/dev/null || break
+      for i in $(seq 1 30); do
+        pgrep -xq "Discord" || pgrep -xq "Discord PTB" || pgrep -xq "Discord Canary" || break
         sleep 0.5
       done
     fi

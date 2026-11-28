@@ -47,9 +47,11 @@ main() {
   # and open it again afterwards.
   local reopen=()
   if [ "$action" != "status" ] && [ "$(uname -s)" = "Darwin" ]; then
+    # Checked by process, not by asking macOS about each app by name: asking
+    # about one that isn't installed can pop up a "Where is it?" dialog.
     local app
     for app in "Discord" "Discord PTB" "Discord Canary"; do
-      if [ "$(osascript -e "application \"$app\" is running" 2>/dev/null)" = "true" ]; then
+      if pgrep -xq "$app"; then
         echo "Quitting $app"
         osascript -e "tell application \"$app\" to quit" >/dev/null 2>&1 || true
         reopen+=("$app")
@@ -57,8 +59,8 @@ main() {
     done
     if [ ${#reopen[@]} -gt 0 ]; then
       local i
-      for i in $(seq 1 20); do
-        pgrep -f "/Discord( PTB| Canary)?.app/Contents/MacOS/" >/dev/null || break
+      for i in $(seq 1 30); do
+        pgrep -xq "Discord" || pgrep -xq "Discord PTB" || pgrep -xq "Discord Canary" || break
         sleep 0.5
       done
     fi
