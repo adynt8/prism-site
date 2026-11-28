@@ -10,3 +10,8 @@ To look at it locally, open `index.html` in a browser.
 
 When a named part is added to Prism's dictionary (`src/targets.ts` in
 `adynt8/prism`), add it to the list in `api.html` too.
+
+`account.html` (with `account.js` and `account.css`) is the account page:
+sign in with Discord and change the Prism settings saved to your account.
+`signed-in.html` is where sign-in lands; it finishes a sign-in started on the
+site, or shows the one-time code for one started in the app.

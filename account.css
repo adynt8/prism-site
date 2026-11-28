@@ -1,0 +1,37 @@
+/* Forms for the account page, in the site's plain style. */
+#account { margin-top: 8px; }
+#account .row:first-of-type { margin-top: 32px; }
+button.primary, button.plain { font: inherit; cursor: pointer; border: 1px solid #1b1a17; min-height: 44px; }
+button.primary { font-size: 18px; padding: 10px 22px; background: #1b1a17; color: #f3efe6; }
+button.primary:disabled { opacity: .35; cursor: default; }
+button.plain { font-size: 16px; padding: 6px 14px; background: none; color: inherit; }
+button.plain:hover { background: #1b1a17; color: #f3efe6; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #1b1a17; outline-offset: 2px; }
+.check { display: flex; align-items: flex-start; gap: 12px; padding: 7px 0; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 4px 0 0; flex: none; accent-color: #1b1a17; }
+.check > span { flex: 1; min-width: 0; }
+.check small, .colours small { display: block; color: #6b675d; font-size: 15px; line-height: 1.35; }
+.sw { display: inline-flex; flex: none; border: 1px solid #1b1a17; margin-top: 4px; }
+.sw i { width: 14px; height: 20px; display: block; }
+.line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 0; }
+.line .grow { flex: 1; min-width: 8em; }
+.line .sw { margin-top: 0; }
+.plugin { padding: 6px 0 10px; border-bottom: 1px solid #d8d2c4; }
+.plugin:last-child { border-bottom: 0; }
+.options { margin: 0 0 4px 32px; padding-left: 14px; border-left: 1px solid #1b1a17; }
+.field { display: block; margin: 12px 0; }
+.field > span { display: block; font-size: 15px; color: #6b675d; margin-bottom: 4px; }
+.field.inline { display: flex; align-items: center; gap: 12px; }
+.field.inline > span { margin: 0; min-width: 4em; }
+.field input[type="text"], .field input[type="url"], select {
+  box-sizing: border-box; font: inherit; font-size: 17px; width: 100%; padding: 9px 10px; border: 1px solid #1b1a17; border-radius: 0; background: #fbf8f1; color: inherit; min-height: 44px; }
+select { width: auto; }
+.editor { border: 1px solid #1b1a17; padding: 4px 16px 16px; margin: 10px 0 14px; background: #f7f3ea; }
+.colours { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px 18px; margin: 16px 0; }
+.colours label { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.colours input[type="color"] { width: 44px; height: 44px; padding: 0; border: 1px solid #1b1a17; background: none; flex: none; cursor: pointer; }
+.preview { border: 1px solid; padding: 14px 16px; font: 15px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; margin: 8px 0; }
+.preview .pbutton { display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 6px; color: #fff; }
+#account .row > div > button { margin-top: 6px; }
+#account .row > div > button + .note, #account .row > div > .note + .note { margin-top: 12px; }
+@media (max-width: 640px) { .options { margin-left: 8px; } }

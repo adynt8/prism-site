@@ -44,6 +44,7 @@
 
   <footer>Prism is an independent project. It isn't affiliated with or endorsed by Discord.</footer>
 </div>
+<script src="account.js"></script>
 <script>
   (function () {
     var query = new URLSearchParams(location.search);
@@ -51,9 +52,22 @@
     var error = query.get("error_description") || query.get("error") || "";
     // Take the code out of the address bar and history once it's on the page.
     try { history.replaceState(null, "", location.pathname); } catch (e) {}
-    if (/^[A-Za-z0-9-]{8,200}$/.test(code)) {
+    var showCode = function () {
       document.getElementById("code").textContent = code;
       document.getElementById("ok").hidden = false;
+    };
+    if (/^[A-Za-z0-9-]{8,200}$/.test(code)) {
+      // A sign-in started on this site finishes here; one started in the app shows its code.
+      window.PrismAccount.finishWebSignIn(code).then(
+        function (done) {
+          if (done) location.replace("account.html");
+          else showCode();
+        },
+        function () {
+          // Not this browser's sign-in after all: it belongs to the app.
+          showCode();
+        }
+      );
       document.getElementById("copy").addEventListener("click", function () {
         var said = document.getElementById("copied");
         var done = function () { said.textContent = "Copied. Now go back to Discord."; };
