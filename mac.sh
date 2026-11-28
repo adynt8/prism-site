@@ -13,7 +13,7 @@
 set -euo pipefail
 
 main() {
-  local commit="bb9643ce893b7cbc774c4811bd38cdf92d2e478f"
+  local commit="787a154e76fd5277f2d3917cfceb227a61430410"
   local base="https://raw.githubusercontent.com/adynt8/prism-loader/$commit"
   local files=(
     "desktop/install.sh f2e26324c3390e701308754a7e41f9c8b997027a0910e9a97eaefde79867ee20"

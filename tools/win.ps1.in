@@ -1,0 +1,63 @@
+# Pillar for Discord on Windows: Stable, PTB and Canary.
+#
+# In PowerShell:
+#   irm https://getpillar.dev/win.ps1 | iex
+#
+# To remove it:
+#   powershell -ExecutionPolicy Bypass -File "$env:APPDATA\Prism\loader\install.ps1" uninstall
+#
+# Downloads the desktop loader from one fixed commit of
+# github.com/adynt8/prism-loader, checks every file against the fingerprint
+# below, and only then runs its install.ps1. Made by tools/make-installers.py.
+& {
+  $ErrorActionPreference = "Stop"
+  $ProgressPreference = "SilentlyContinue"
+  [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 -bor [Net.ServicePointManager]::SecurityProtocol
+  $commit = "@COMMIT@"
+  $base = "https://raw.githubusercontent.com/adynt8/prism-loader/$commit"
+  $files = @(
+@FILES@
+  )
+  $tmp = Join-Path $env:TEMP ("pillar-" + [guid]::NewGuid())
+  New-Item -ItemType Directory -Path (Join-Path $tmp "desktop") | Out-Null
+  try {
+    Write-Host "Getting Pillar (loader $($commit.Substring(0, 7)))"
+    foreach ($entry in $files) {
+      $path, $want = $entry -split " "
+      $out = Join-Path $tmp ($path -replace "/", "\")
+      Invoke-WebRequest -UseBasicParsing -Uri "$base/$path" -OutFile $out
+      $got = (Get-FileHash -Algorithm SHA256 $out).Hash.ToLower()
+      if ($got -ne $want) {
+        Write-Host "$path didn't match its fingerprint, so nothing was installed."
+        return
+      }
+    }
+
+    # Discord has to be closed while its loader file changes. Close it, and
+    # open it again afterwards the way its own shortcut does.
+    $builds = @("Discord", "DiscordPTB", "DiscordCanary")
+    $reopen = @()
+    foreach ($b in $builds) {
+      if (Get-Process -Name $b -ErrorAction SilentlyContinue) {
+        Write-Host "Closing $b"
+        Stop-Process -Name $b -Force
+        $reopen += $b
+      }
+    }
+    if ($reopen.Count -gt 0) {
+      Start-Sleep -Seconds 2
+      $env:PILLAR_REOPENS = "1"
+    }
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $tmp "desktop\install.ps1") install
+    Remove-Item Env:PILLAR_REOPENS -ErrorAction SilentlyContinue
+    foreach ($b in $reopen) {
+      $update = Join-Path $env:LOCALAPPDATA "$b\Update.exe"
+      if (Test-Path $update) {
+        Write-Host "Opening $b"
+        Start-Process -FilePath $update -ArgumentList "--processStart", "$b.exe"
+      }
+    }
+  } finally {
+    Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
+  }
+}
