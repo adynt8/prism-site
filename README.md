@@ -18,3 +18,13 @@ site, or shows the one-time code for one started in the app.
 
 `review.html` (with `review.js`) is the reviewer's queue for themes sent in
 from accounts. The backend only answers reviewer accounts there.
+
+`install.html` (with `patcher.js`) adds Prism to someone's own decrypted
+Discord IPA inside their browser; the file is never uploaded. It does the
+same steps as `tools/prism-patch.py` in `adynt8/prism-loader`, and
+`test/crosscheck.py` checks the two against each other on real Mach-O files:
+
+    python3 test/crosscheck.py ../prism-loader
+
+The dylib it adds is fetched from the `dist` branch of `prism-loader`, where
+that repository's CI publishes each build.
