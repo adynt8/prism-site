@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <style>rect { fill: #1b1a17 } @media (prefers-color-scheme: dark) { rect { fill: #f3efe6 } }</style>
+  <mask id="m"><path fill="#fff" d="M60 12 112 102H8Z"/><path fill="#000" d="M61.5 44H125V50H58Z"/><path fill="#000" d="M45.3 72H125V78H41.9Z"/></mask>
+  <rect width="120" height="120" mask="url(#m)"/>
+</svg>

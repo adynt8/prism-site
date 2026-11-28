@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Prism">
+  <!-- Three bands, cut in from the right along the slope of the left edge. -->
+  <mask id="m"><path fill="#fff" d="M60 12 112 102H8Z"/><path fill="#000" d="M61.5 44H125V50H58Z"/><path fill="#000" d="M45.3 72H125V78H41.9Z"/></mask>
+  <rect width="120" height="120" fill="#1b1a17" mask="url(#m)"/>
+</svg>
