@@ -1,0 +1,77 @@
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: #f3efe6; color: #1b1a17;
+    font: 19px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  .page { max-width: 760px; margin: 0 auto; padding: 72px 28px 96px; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { background: #1b1a17; color: #f3efe6; text-decoration: none; }
+  code, pre, .label { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+  h1 { font-size: 64px; line-height: 1; margin: 0 0 20px; font-weight: 400; font-style: italic; letter-spacing: -.01em; }
+  h1 img { vertical-align: -5px; margin-right: 14px; }
+  .intro { font-size: 23px; line-height: 1.45; margin: 0 0 10px; max-width: 30em; }
+  .aside { color: #6b675d; font-size: 16px; margin: 0; }
+
+  /* Label in the margin, text beside it. */
+  .row { display: grid; grid-template-columns: 150px 1fr; gap: 0 28px; padding: 34px 0; border-top: 1px solid #1b1a17; }
+  .row:first-of-type { margin-top: 56px; }
+  .label { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; padding-top: 7px; margin: 0; font-weight: 400; }
+  .row > * { min-width: 0; }
+  .row p { margin: 0 0 14px; }
+  .row p:last-child { margin-bottom: 0; }
+  .note { color: #6b675d; font-size: 16px; }
+
+  ol.reasons { margin: 0; padding: 0; list-style: none; counter-reset: r; }
+  ol.reasons li { counter-increment: r; padding: 0 0 18px 34px; position: relative; }
+  ol.reasons li:last-child { padding-bottom: 0; }
+  ol.reasons li::before { content: counter(r) "."; position: absolute; left: 0; font-style: italic; }
+
+  table { border-collapse: collapse; width: 100%; }
+  td { vertical-align: top; padding: 7px 0; border-bottom: 1px dotted #a9a394; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { white-space: nowrap; padding-right: 22px; font-weight: 700; }
+
+  .swatches { display: grid; grid-template-columns: 11em 1fr; gap: 10px 0; align-items: center; }
+  .swatches div { display: flex; height: 26px; border: 1px solid #1b1a17; }
+  .swatches i { flex: 1; }
+
+  pre { margin: 12px 0 18px; padding: 14px 16px; background: #e8e3d6; font-size: 13.5px; line-height: 1.5; overflow-x: auto; }
+  pre:last-child { margin-bottom: 0; }
+
+  footer { margin-top: 0; padding-top: 22px; border-top: 1px solid #1b1a17; font-size: 15px; color: #6b675d; }
+
+  @media (max-width: 640px) {
+    body { font-size: 18px; }
+    .page { padding: 44px 20px 64px; }
+    h1 { font-size: 50px; }
+    h1 img { width: 42px; height: 42px; vertical-align: -4px; margin-right: 11px; }
+    .intro { font-size: 20px; }
+    .row { grid-template-columns: 1fr; padding: 26px 0; }
+    .label { padding: 0 0 10px; }
+    .swatches { grid-template-columns: 1fr; gap: 4px 0; }
+    .swatches div { margin-bottom: 10px; }
+    td:first-child { white-space: normal; }
+  }
+
+  /* Shared by the guide and API pages. */
+  .top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 40px; font-size: 16px; }
+  .top a.home { font-style: italic; font-size: 22px; text-decoration: none; }
+  .top a.home img { width: 20px; height: 20px; vertical-align: -2px; margin-right: 8px; }
+  .top nav a { margin-left: 18px; }
+  .top nav a:first-child { margin-left: 0; }
+  h1.small { font-size: 44px; }
+  h3 { font-size: 19px; margin: 26px 0 8px; }
+  h3:first-child { margin-top: 0; }
+  .row ul, .row ol.steps { margin: 0 0 14px; padding-left: 22px; }
+  .row li { margin-bottom: 6px; }
+  table.ref td:first-child { font-weight: 400; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14.5px; white-space: nowrap; }
+  table.ref td { padding: 6px 0; }
+  table.ref td + td { padding-left: 4px; }
+  .tier { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: #6b675d; }
+  @media (max-width: 640px) {
+    table.ref { table-layout: fixed; }
+    table.ref td:first-child { white-space: normal; overflow-wrap: anywhere; width: 40%; padding-right: 12px; font-size: 13.5px; }
+    table.ref td { overflow-wrap: anywhere; }
+    h1.small { font-size: 36px; }
+  }

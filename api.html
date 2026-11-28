@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API · Prism</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Reference for Prism themes, rules and the plugin API.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <a class="home" href="./"><img src="logo.svg" alt="">Prism</a>
+    <nav><a href="guide.html">Guide</a><a href="api.html">API</a></nav>
+  </div>
+
+  <h1 class="small">API</h1>
+  <p class="intro">Everything a theme or plugin can contain. For a walk-through, start with the <a href="guide.html">guide</a>.</p>
+  <p class="aside">Describes Prism 0.1 on iPhone. More will be added.</p>
+
+  <div class="row">
+    <h2 class="label">Tiers</h2>
+    <div>
+      <table>
+        <tr><td>Tier 1</td><td><a href="#theme">Themes</a>. Data only. Portable.</td></tr>
+        <tr><td>Tier 2</td><td><a href="#rules">Rules</a> in a plugin's description file, using <a href="#targets">named parts</a>. Data only. Portable.</td></tr>
+        <tr><td>Tier 3</td><td><a href="#code">Code plugins</a> using the <a href="#api">api object</a>. Per platform.</td></tr>
+      </table>
+      <p class="note" style="margin-top:14px">"Portable" means it doesn't depend on how Discord is built on one platform. A plugin can mix tiers: rules for what they cover, code for the rest.</p>
+    </div>
+  </div>
+
+  <div class="row" id="theme">
+    <h2 class="label">Theme file<br><span class="tier">Tier 1</span></h2>
+    <div>
+      <p><code>themes/&lt;id&gt;.json</code></p>
+      <table class="ref">
+        <tr><td>id</td><td>Letters, numbers, <code>.</code> <code>_</code> <code>-</code>. Must match the file name.</td></tr>
+        <tr><td>name</td><td>Shown in the theme list.</td></tr>
+        <tr><td>version</td><td>Any text. Change it when the colours change.</td></tr>
+        <tr><td>authors</td><td>List of names, shown as credit.</td></tr>
+        <tr><td>description</td><td>Optional. One line.</td></tr>
+        <tr><td>palette</td><td>Ten colours, all required, each <code>#rrggbb</code>: <code>bg</code>, <code>secondary</code>, <code>tertiary</code>, <code>floating</code>, <code>raised</code>, <code>text</code>, <code>muted</code>, <code>accent</code>, <code>link</code>, <code>border</code>.</td></tr>
+        <tr><td>tokens</td><td>Optional. Exact colours for individual Discord colour names, as <code>#rrggbb</code> or <code>#rrggbbaa</code>. These override the palette and are specific to one platform.</td></tr>
+      </table>
+      <p style="margin-top:14px">Prism assigns palette colours to Discord's colour names by what each name describes (a panel, a card, a border, text). Names that carry meaning, such as status, warnings, Nitro and badges, are left alone. To see the names, turn on a theme, use Discord for a moment, then Export diagnostics and open <code>debug/colors.json</code>.</p>
+    </div>
+  </div>
+
+  <div class="row" id="manifest">
+    <h2 class="label">Plugin description file</h2>
+    <div>
+      <p><code>plugins/&lt;id&gt;.json</code></p>
+      <table class="ref">
+        <tr><td>id</td><td>Letters, numbers, <code>.</code> <code>_</code> <code>-</code>. Must match the file name.</td></tr>
+        <tr><td>name</td><td>Shown in the list.</td></tr>
+        <tr><td>description</td><td>One line.</td></tr>
+        <tr><td>version</td><td>Change it when anything changes. Installed copies update when it differs.</td></tr>
+        <tr><td>authors</td><td>List of names, shown as credit.</td></tr>
+        <tr><td>settings</td><td>Optional. List of <a href="#settings">settings</a>.</td></tr>
+        <tr><td>rules</td><td>Optional. List of <a href="#rules">rules</a>.</td></tr>
+        <tr><td>platforms</td><td>For code plugins: where the script works, e.g. <code>["ios"]</code>.</td></tr>
+        <tr><td>note</td><td>Optional. Text shown under the settings.</td></tr>
+      </table>
+      <p style="margin-top:14px">A plugin needs rules, a script (<code>plugins/&lt;id&gt;.js</code>), or both.</p>
+
+      <h3 id="settings">Settings</h3>
+      <p>Prism draws these on the plugin's page and stores the values.</p>
+      <table class="ref">
+        <tr><td>key</td><td>Name used to read the value.</td></tr>
+        <tr><td>label</td><td>Shown to the user.</td></tr>
+        <tr><td>description</td><td>Optional. Smaller text under the label.</td></tr>
+        <tr><td>type</td><td><code>"switch"</code> (on or off), <code>"select"</code> (one of several), or <code>"action"</code> (a button).</td></tr>
+        <tr><td>default</td><td>Starting value, for switch and select.</td></tr>
+        <tr><td>options</td><td>For select: a list of <code>{ "label", "value" }</code>. Values are text or numbers.</td></tr>
+      </table>
+      <p style="margin-top:14px">An <code>action</code> has no value. Pressing it calls <code>actions[key]</code> in the plugin's script.</p>
+    </div>
+  </div>
+
+  <div class="row" id="rules">
+    <h2 class="label">Rules<br><span class="tier">Tier 2</span></h2>
+    <div>
+      <p>Each rule is an object with one of these, plus an optional <code>when</code>.</p>
+      <table class="ref">
+        <tr><td>hide</td><td>A <a href="#targets">named part</a> to stop showing.</td></tr>
+        <tr><td>show</td><td>A named part to switch on.</td></tr>
+        <tr><td>textStyle</td><td>Style for all text. Allowed: <code>color</code>, <code>fontFamily</code>, <code>fontWeight</code>, <code>fontStyle</code>, <code>letterSpacing</code>, <code>textTransform</code>. A value starting with <code>$</code> is read from the setting of that name.</td></tr>
+        <tr><td>when</td><td>Key of a switch setting. The rule applies only while it's on.</td></tr>
+      </table>
+      <p style="margin-top:14px">A rule naming a part this platform doesn't have is skipped. The rest of the plugin still runs.</p>
+
+      <h3 id="targets">Named parts</h3>
+      <table class="ref">
+        <tr><td>gift-button</td><td>hide</td><td>The gift button in the message box.</td></tr>
+        <tr><td>nameplates</td><td>hide</td><td>Decorative backgrounds behind names in lists.</td></tr>
+        <tr><td>avatar-decorations</td><td>hide</td><td>Frames and decorations around avatars.</td></tr>
+        <tr><td>profile-effects</td><td>hide</td><td>Animated effects on profiles.</td></tr>
+        <tr><td>server-tags</td><td>hide</td><td>The small server badges next to names.</td></tr>
+        <tr><td>typing-indicator</td><td>hide</td><td>The "someone is typing" line.</td></tr>
+        <tr><td>chat-header-member-count</td><td>show</td><td>Discord's own member count under the channel name.</td></tr>
+      </table>
+      <p style="margin-top:14px">The list is short because each name has to be mapped by hand and checked. Ask for a part to be added by opening an issue on <a href="https://github.com/adynt8/prism-builds">prism-builds</a>.</p>
+    </div>
+  </div>
+
+  <div class="row" id="code">
+    <h2 class="label">Plugin script<br><span class="tier">Tier 3</span></h2>
+    <div>
+      <p><code>plugins/&lt;id&gt;.js</code> defines one variable:</p>
+<pre>var __prismPlugin = { default: {
+  start(api) { },          // switched on
+  stop(api) { },           // optional: switched off
+  actions: {               // optional: buttons
+    doThing(api) { }
+  }
+} };</pre>
+      <p>Everything done through <code>api</code> is undone when the plugin stops, whether or not you write <code>stop</code>. <code>start</code> may return a promise. After any wait, check <code>api.active</code> before doing more.</p>
+    </div>
+  </div>
+
+  <div class="row" id="api">
+    <h2 class="label">The api object</h2>
+    <div>
+      <h3>Basics</h3>
+      <table class="ref">
+        <tr><td>api.setting(key)</td><td>Current value of a setting, or its default.</td></tr>
+        <tr><td>api.storage</td><td>The plugin's own saved data: <code>get(key, fallback)</code>, <code>set(key, value)</code>, <code>delete(key)</code>, <code>all()</code>. Loaded before <code>start</code> runs.</td></tr>
+        <tr><td>api.logger</td><td><code>info</code>, <code>warn</code>, <code>error</code>, <code>debug</code>. Lines go to <code>Prism/prism.log</code> on the phone.</td></tr>
+        <tr><td>api.active</td><td><code>false</code> once the plugin has stopped.</td></tr>
+        <tr><td>api.id, api.manifest</td><td>The plugin's id and its description file.</td></tr>
+      </table>
+
+      <h3>Screen: portable</h3>
+      <table class="ref">
+        <tr><td>api.ui.hide(name)</td><td>Hide a <a href="#targets">named part</a>. Throws if the name is unknown here.</td></tr>
+        <tr><td>api.ui.show(name)</td><td>Switch on a named part.</td></tr>
+        <tr><td>api.ui.targets()</td><td>The named parts this platform has, with what each allows.</td></tr>
+        <tr><td>api.ui.alert(title, text)</td><td>A system alert.</td></tr>
+      </table>
+
+      <h3>Screen: this platform only</h3>
+      <table class="ref">
+        <tr><td>api.ui.addTextTransform(fn)</td><td><code>fn(props)</code> runs for every piece of text as it's created. Return new props; don't change the ones you're given.</td></tr>
+        <tr><td>api.ui.flatStyle(props)</td><td>The text's style as one object.</td></tr>
+        <tr><td>api.ui.addPropsTransform(component, fn)</td><td>The same, for one of Discord's components by name.</td></tr>
+        <tr><td>api.ui.hideComponent(component)</td><td>Stop one of Discord's components from showing, by name.</td></tr>
+      </table>
+      <p style="margin-top:14px" class="note">Component names come from Record screens (see the <a href="guide.html">guide</a>). They differ between platforms and can change with a Discord update.</p>
+
+      <h3>Discord's internals: this platform only</h3>
+      <table class="ref">
+        <tr><td>api.metro.find(filter)</td><td>First loaded module matching the filter, or nothing.</td></tr>
+        <tr><td>api.metro.findAll(filter)</td><td>All of them.</td></tr>
+        <tr><td>api.metro.waitFor(filter)</td><td>A promise for the first match, now or when it loads.</td></tr>
+        <tr><td>api.metro.subscribe(filter, fn)</td><td>Call <code>fn</code> for each matching module as it loads.</td></tr>
+        <tr><td>api.filters.byProps(...names)</td><td>Modules that have all these properties.</td></tr>
+        <tr><td>api.filters.byStoreName(name)</td><td>One of Discord's data stores, e.g. <code>"GuildMemberCountStore"</code>.</td></tr>
+        <tr><td>api.filters.byName(name)</td><td>A function by its name.</td></tr>
+        <tr><td>api.filters.byDisplayName(name)</td><td>A component by its display name.</td></tr>
+        <tr><td>api.patcher.before(obj, name, fn)</td><td>Run <code>fn(args)</code> before a function. Return a list to replace its arguments.</td></tr>
+        <tr><td>api.patcher.after(obj, name, fn)</td><td>Run <code>fn(args, result)</code> after. Return a value to replace the result.</td></tr>
+        <tr><td>api.patcher.instead(obj, name, fn)</td><td>Run <code>fn(args, original)</code> in its place.</td></tr>
+      </table>
+      <p style="margin-top:14px">A filter can also be any function that takes a module and returns true or false. If a patch throws, Prism logs it and carries on with the original behaviour.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <h2 class="label">What isn't here</h2>
+    <div>
+      <p>There is no way to get the user's token, and no helper for sending messages or making requests as the user. Plugins that work around that aren't listed.</p>
+    </div>
+  </div>
+
+  <footer>Prism is an independent project. It isn't affiliated with or endorsed by Discord.</footer>
+</div>
+</body>
+</html>
