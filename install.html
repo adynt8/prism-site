@@ -32,14 +32,14 @@
 
   <h1 class="small">Install Prism</h1>
   <p class="intro">Add Prism to your own copy of Discord, right here in your browser.</p>
-  <p class="aside">Your Discord file never leaves this device. This page changes it here and hands it back; nothing is uploaded.</p>
+  <p class="aside">Your file never leaves this device.</p>
 
   <div class="row">
     <h2 class="label">You'll need</h2>
     <div>
       <ul>
-        <li><b>A decrypted Discord IPA from your own iPhone.</b> Prism can't provide one, and a copy from someone else isn't yours to use. A file straight from the App Store is encrypted and won't work; this page will tell you if yours is.</li>
-        <li><b><a href="https://sidestore.io">SideStore</a> or <a href="https://altstore.io">AltStore</a></b> on the iPhone, to install the result.</li>
+        <li><b>A decrypted Discord IPA from your own iPhone.</b> An App Store download is encrypted and won't work.</li>
+        <li><b><a href="https://sidestore.io">SideStore</a> or <a href="https://altstore.io">AltStore</a></b> on the iPhone.</li>
       </ul>
     </div>
   </div>
@@ -53,7 +53,7 @@
       </label>
       <label class="check" style="margin-top:14px">
         <input type="checkbox" id="strip" checked>
-        <span>Remove app extensions<small>Recommended with a free Apple ID, which can only sign a few app parts a week. Discord's share sheet and widgets won't be there.</small></span>
+        <span>Remove app extensions (for free Apple IDs)</span>
       </label>
     </div>
   </div>
@@ -74,10 +74,9 @@
     <div>
       <ol class="steps">
         <li>Open SideStore or AltStore, tap <b>+</b>, and choose the file you just saved (it ends in <code>-Prism.ipa</code>).</li>
-        <li>If you already have Discord from the App Store, remove it first; the two can't share a home screen.</li>
+        <li>Remove the App Store Discord first.</li>
         <li>Open Discord and sign in as usual. Prism is under <b>Settings</b>, near the top.</li>
       </ol>
-      <p class="note">Prism updates itself after that. You only come back here when Discord itself has a new version you want, with a fresh IPA of it.</p>
     </div>
   </div>
 
@@ -90,11 +89,10 @@
         <li>Removes the old signature, because SideStore or AltStore signs the app again as yours.</li>
         <li>Removes the purchase record that names the Apple ID that downloaded it.</li>
       </ul>
-      <p class="note">The same steps as the <a href="https://github.com/adynt8/prism-loader">patch script</a>, which you can run on a computer instead if you prefer. Modifying the Discord app is against Discord's Terms of Service; see the risks on the <a href="./">front page</a>.</p>
+      <p class="note">Or use the <a href="https://github.com/adynt8/prism-loader">patch script</a> on a computer.</p>
     </div>
   </div>
 
-  <footer>Prism is an independent project. It isn't affiliated with or endorsed by Discord.</footer>
 </div>
 <script src="patcher.js"></script>
 <script>
@@ -181,8 +179,8 @@
   });
 
   fetch(DIST + "info.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(
-    function (info) { $("loader").textContent = "Adds Prism loader " + info.version + ". Its fingerprint: " + info.sha256.slice(0, 16) + "…"; },
-    function () { $("loader").textContent = "Couldn't reach the Prism download just now; check your connection before patching."; },
+    function (info) { $("loader").textContent = "Prism loader " + info.version; },
+    function () { $("loader").textContent = "Couldn't reach the Prism download."; },
   );
   update();
 })();

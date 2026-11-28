@@ -301,7 +301,7 @@
     var grid = el("div", { class: "colours" });
     PALETTE.forEach(function (slot) {
       var input = el("input", { type: "color", value: t.palette[slot[0]], oninput: function () { t.palette[slot[0]] = input.value; changed(); } });
-      grid.appendChild(el("label", {}, [input, el("span", {}, [slot[1], slot[2] ? el("small", { text: slot[2] }) : null])]));
+      grid.appendChild(el("label", {}, [input, el("span", { text: slot[1] })]));
     });
     holder.appendChild(grid);
 
@@ -324,7 +324,6 @@
     };
     holder.appendChild(pick("Blur", [["Sharp", 0], ["Soft", 6], ["Blurred", 14]], bg.blur || 0, function (v) { bg.blur = v; }));
     holder.appendChild(pick("Dim", [["Light", 0.25], ["Medium", 0.5], ["Strong", 0.75]], typeof bg.dim === "number" ? bg.dim : 0.5, function (v) { bg.dim = v; }));
-    holder.appendChild(el("p", { class: "note", text: "The picture is loaded from that address each time, so use one that will stay up. Pictures show on iPhone." }));
     holder.appendChild(el("button", { type: "button", class: "plain", text: "Done", onclick: function () { editing = null; render(); } }));
     return holder;
   }
@@ -368,7 +367,7 @@
     var out = [];
     var saved = {};
     draft.plugins.forEach(function (p) { saved[p.id] = p; });
-    if (!storePlugins.length) out.push(el("p", { class: "note", text: "Couldn't load the plugin list. Plugins you already saved are kept as they are." }));
+    if (!storePlugins.length) out.push(el("p", { class: "note", text: "Couldn't load the plugin list." }));
     storePlugins.forEach(function (m) {
       var mine = saved[m.id];
       var box = el("div", { class: "plugin" });
@@ -457,10 +456,10 @@
   }
 
   function submissionRows() {
-    var out = [el("p", { class: "note", text: "Themes you've sent to the store. Each one is looked at by a person before it's listed, and shows your Discord display name as the author." })];
+    var out = [];
     if (publishNote) out.push(el("p", { class: "note", role: "status", text: publishNote }));
     if (submissions === null) out.push(el("p", { class: "note", text: "Couldn't load your submissions." }));
-    else if (!submissions.length) out.push(el("p", { class: "note", text: "Nothing sent yet. Use Publish next to one of your themes." }));
+    else if (!submissions.length) out.push(el("p", { class: "note", text: "Nothing sent yet." }));
     (submissions || []).forEach(function (s) {
       var state = STATUS[s.status] || s.status;
       if (s.status === "pending" && s.listed) state = "In the store; an update is waiting for review";
@@ -481,7 +480,7 @@
   var statusLine = null;
   function updateSave() {
     if (saveButton) saveButton.disabled = !dirty;
-    if (statusLine) statusLine.textContent = status || (dirty ? "You have changes that aren't saved." : savedAt ? "Saved " + new Date(savedAt).toLocaleString() + "." : "Nothing saved to this account yet.");
+    if (statusLine) statusLine.textContent = status || (dirty ? "Unsaved changes" : savedAt ? "Saved " + new Date(savedAt).toLocaleString() : "");
   }
 
   function save() {
@@ -502,7 +501,7 @@
         function () {
           savedAt = draft.savedAt;
           dirty = false;
-          status = "Saved. On your phone, open Prism account and tap Load from account.";
+          status = "Saved.";
           render();
         },
         function (e) {
@@ -517,9 +516,8 @@
     root.textContent = "";
     saveButton = statusLine = null;
     if (!session) {
-      root.appendChild(el("p", { class: "intro", text: "Sign in to see and change the Prism settings saved to your account." }));
+      root.appendChild(el("p", { class: "intro", text: "Sign in to change your saved settings." }));
       root.appendChild(el("button", { type: "button", class: "primary", text: "Continue with Discord", onclick: function () { beginSignIn(); } }));
-      root.appendChild(el("p", { class: "note", text: "This opens Discord's own authorisation page. Prism is told who you are and nothing more; it never sees your password. Signing in links your Discord account to Prism on Prism's server." }));
       if (status) root.appendChild(el("p", { class: "note", role: "status", text: status }));
       return;
     }
@@ -537,14 +535,13 @@
     root.appendChild(row("Plugins", pluginRows()));
     root.appendChild(row("Startup", [
       check("Startup screen", draft.prefs.splash !== false, function (on) { draft.prefs.splash = on; touch(); }),
-      check("Discord experiments", !!draft.prefs.experiments, function (on) { draft.prefs.experiments = on; touch(); }, "Unlocks Discord's unfinished features. They can be unstable."),
+      check("Discord experiments", !!draft.prefs.experiments, function (on) { draft.prefs.experiments = on; touch(); }),
     ]));
     saveButton = el("button", { type: "button", class: "primary", text: "Save changes", onclick: save });
     statusLine = el("p", { class: "note", role: "status" });
     root.appendChild(row("Save", [
       saveButton,
       statusLine,
-      el("p", { class: "note", text: "Saving here replaces what your account holds. Your phone doesn't change until you tap Load from account there." }),
       el("button", { type: "button", class: "plain", text: "Delete saved settings", onclick: remove }),
     ]));
     updateSave();

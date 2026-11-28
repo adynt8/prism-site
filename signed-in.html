@@ -23,26 +23,23 @@
 
   <div id="ok" hidden>
     <h1 class="small">Almost done</h1>
-    <p class="intro">Copy this one-time code, go back to Discord, and paste it into Prism.</p>
+    <p class="intro">Paste this into Prism to finish signing in.</p>
     <div class="row">
       <h2 class="label">One-time code</h2>
       <div>
         <span class="code" id="code"></span>
         <button class="copy" id="copy" type="button">Copy code</button>
         <p class="note" id="copied" role="status" style="margin-top:14px"></p>
-        <p class="note">In Discord: Settings, then Prism, then Prism account. Paste it under Step 2 and tap Finish signing in.</p>
-        <p class="note">This code only finishes the sign-in you just started. You get a different one every time you sign in, it works once, and it expires in a few minutes, so there's nothing to save. Your settings are tied to your Discord account, not to this code.</p>
       </div>
     </div>
   </div>
 
   <div id="bad" hidden>
     <h1 class="small">That didn't work</h1>
-    <p class="intro" id="why">This page is where Prism's sign-in ends up. There's no sign-in code in the address.</p>
-    <p class="aside">Go back to Discord and tap Continue with Discord again.</p>
+    <p class="intro" id="why">No sign-in code here.</p>
+    <p class="aside">Go back to Discord and try again.</p>
   </div>
 
-  <footer>Prism is an independent project. It isn't affiliated with or endorsed by Discord.</footer>
 </div>
 <script src="account.js"></script>
 <script>
@@ -70,8 +67,8 @@
       );
       document.getElementById("copy").addEventListener("click", function () {
         var said = document.getElementById("copied");
-        var done = function () { said.textContent = "Copied. Now go back to Discord."; };
-        var manual = function () { said.textContent = "Couldn't copy by itself. Press and hold the code to copy it."; };
+        var done = function () { said.textContent = "Copied."; };
+        var manual = function () { said.textContent = "Press and hold the code to copy it."; };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, manual);
         else manual();
       });

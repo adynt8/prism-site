@@ -13,29 +13,29 @@
 
   <h1><img src="logo.svg" alt="" width="54" height="54">Prism</h1>
   <p class="intro">Themes and plugins for the Discord app on iPhone.</p>
-  <p class="aside">Early release. Currently tested on Discord 355. &nbsp; <a href="install.html">Install</a> &nbsp; <a href="guide.html">Guide</a> &nbsp; <a href="api.html">API</a> &nbsp; <a href="account.html">Account</a></p>
+  <p class="aside">Early release, tested on Discord 355. &nbsp; <a href="install.html">Install</a> &nbsp; <a href="guide.html">Guide</a> &nbsp; <a href="api.html">API</a> &nbsp; <a href="account.html">Account</a></p>
 
   <div class="row">
     <h2 class="label">About</h2>
     <div>
       <p>Prism is a mod for the Discord iPhone app. It changes how Discord looks and adds a few small features, all from inside Discord's own settings.</p>
-      <p>It stays out of your account. It never sees your password or token, and it never sends anything as you. Every plugin is checked by a person before it's listed, and if one ever breaks Discord, Prism turns plugins off and tells you.</p>
+      <p>It never sees your password or token, and never sends anything as you.</p>
     </div>
   </div>
 
   <div class="row">
     <h2 class="label">Why this one</h2>
     <ol class="reasons">
-      <li><b>Safe by default.</b> Prism only runs updates that carry its own signature, so nobody else can slip code onto your device. Every theme and plugin is looked at by a person before it's listed, and each one says up front what it does and what it can see. Most are plain data that can't run anything at all, and those are the only kind that run unless you choose otherwise. If you do allow plugins with code, Prism stands guard while they run: one that reaches for your Discord login or the internet is handed a fake, shut off on the spot, and locked out. Next: pulling a bad plugin from every install at once.</li>
-      <li><b>Easy to build for.</b> A theme is ten colours in a text file. A plugin is two files. Prism can record what Discord puts on screen, so you can find the part you want to change.</li>
-      <li><b>The same everywhere.</b> Next up is a desktop version, so your themes and plugins follow you from phone to computer.</li>
+      <li><b>Safe by default.</b> Signed updates, reviewed plugins, and a guard that shuts off any plugin reaching for your account.</li>
+      <li><b>Easy to build for.</b> A theme is ten colours. A plugin can be a list of things to hide.</li>
+      <li><b>The same everywhere.</b> Your themes and plugins follow you from phone to computer.</li>
     </ol>
   </div>
 
   <div class="row">
     <h2 class="label">Themes</h2>
     <div>
-      <p>Five so far. They apply when Discord's own appearance is set to dark.</p>
+      <p>For Discord's dark appearance.</p>
       <div class="swatches" id="swatches"></div>
     </div>
   </div>
@@ -51,49 +51,28 @@
         <tr><td>Text Size</td><td>Bigger or smaller text.</td></tr>
         <tr><td>Text Tint</td><td>An accent colour for text that has none.</td></tr>
       </table>
-      <p class="note" style="margin-top:14px">Installed from Discord's settings, under Prism.</p>
     </div>
   </div>
 
   <div class="row">
     <h2 class="label">Make one</h2>
     <div>
-      <p>A theme is ten colours in a JSON file. Three of them:</p>
-<pre>{
-  "id": "my-theme",
-  "name": "My Theme",
-  "version": "1.0.0",
-  "authors": ["You"],
-  "palette": {
-    "bg": "#1e1e2e",
-    "text": "#cdd6f4",
-    "accent": "#cba6f7"
-  }
-}</pre>
-      <p>A plugin is a script and a description file. This one hides nameplates:</p>
-<pre>var __prismPlugin = { default: {
-  start(api) {
-    api.ui.hideComponent("Nameplate");
-  }
-} };</pre>
-      <p>Whatever you put in <code>authors</code> is shown beside it in the app. The <a href="guide.html">guide</a> walks through a theme and two kinds of plugin; the <a href="api.html">API page</a> lists everything a plugin can use.</p>
+      <p>Design a theme on your phone, or write one in ten lines. See the <a href="guide.html">guide</a>.</p>
     </div>
   </div>
 
   <div class="row">
     <h2 class="label">Get it</h2>
     <div>
-      <p>The <a href="install.html">install page</a> adds Prism to your own copy of Discord, in your browser, on the iPhone itself or on a computer. Your file isn't uploaded anywhere. You then install it with SideStore or AltStore.</p>
-      <p>You bring your own decrypted copy of Discord. Prism is never handed out as a ready-made app.</p>
+      <p>Bring your own decrypted copy of Discord and add Prism to it on the <a href="install.html">install page</a>. Install the result with SideStore or AltStore.</p>
     </div>
   </div>
 
   <div class="row">
     <h2 class="label">Risks</h2>
     <div>
-      <p>Modifying the Discord app is against Discord's Terms of Service. Accounts can be suspended for it. For cosmetic mods that's rare, and it still might happen to yours.</p>
-      <p>iPhone only. Sideloaded apps signed with a free Apple ID stop opening after seven days unless they're refreshed.</p>
-      <p>Themes and plugins update on their own. Discord doesn't, and each Discord update means patching again.</p>
+      <p>Modifying the Discord app is against Discord's Terms of Service, and accounts can be suspended for it.</p>
+      <p>With a free Apple ID, sideloaded apps need refreshing every seven days. Each Discord update means patching again.</p>
     </div>
   </div>
 
