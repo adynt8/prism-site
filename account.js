@@ -131,7 +131,13 @@
     });
   }
 
-  window.PrismAccount = { finishWebSignIn: finishWebSignIn };
+  function rpc(name, args) {
+    return token().then(function (s) {
+      return call("/rest/v1/rpc/" + name, { method: "POST", token: s.accessToken, body: args || {} });
+    });
+  }
+
+  window.PrismAccount = { finishWebSignIn: finishWebSignIn, beginSignIn: beginSignIn, readSession: readSession, rpc: rpc, signOutLocal: function () { writeSession(null); } };
 
   var root = document.getElementById("account");
   if (!root) return; // signed-in.html only needs the function above.
@@ -186,6 +192,8 @@
   var dirty = false;
   var status = "";
   var editing = null; // id of the own theme open in the editor
+  var submissions = null; // what this account has sent to the store
+  var publishNote = "";
 
   function blank() {
     return { v: 1, savedAt: "", app: "web", prefs: { theme: null, experiments: false, splash: true }, customThemes: [], plugins: [] };
@@ -196,6 +204,8 @@
     d.customThemes = Array.isArray(d.customThemes) ? d.customThemes.filter(function (t) { return t && typeof t.id === "string" && t.palette; }) : [];
     d.plugins = Array.isArray(d.plugins) ? d.plugins.filter(function (p) { return p && typeof p.id === "string"; }) : [];
     d.plugins.forEach(function (p) { p.settings = p.settings && typeof p.settings === "object" ? p.settings : {}; });
+    // Which of your own themes is which theme in the store: local id -> store id.
+    d.published = d.published && typeof d.published === "object" && !Array.isArray(d.published) ? d.published : {};
     return d;
   }
   function touch() {
@@ -321,6 +331,7 @@
           el("span", { class: "grow", text: t.name }),
           swatches(t.palette),
           el("button", { type: "button", class: "plain", text: "Edit", onclick: function () { editing = t.id; render(); } }),
+          el("button", { type: "button", class: "plain", text: draft.published[t.id] ? "Send update" : "Publish", onclick: function () { publish(t); } }),
           el("button", { type: "button", class: "plain", text: "Delete", onclick: function () {
             if (!confirm('Delete "' + t.name + '"?')) return;
             draft.customThemes = draft.customThemes.filter(function (x) { return x !== t; });
@@ -392,6 +403,64 @@
     return out;
   }
 
+  var STATUS = {
+    pending: "Waiting for review",
+    approved: "In the store",
+    rejected: "Not accepted",
+    withdrawn: "Withdrawn",
+  };
+
+  function loadSubmissions() {
+    return rpc("my_themes").then(
+      function (rows) { submissions = Array.isArray(rows) ? rows : []; },
+      function () { submissions = null; },
+    );
+  }
+
+  function publish(t) {
+    var existing = draft.published[t.id] || null;
+    var ask = existing
+      ? 'Send this version of "' + t.name + '" for review? The one in the store stays until the new one is approved.'
+      : 'Send "' + t.name + '" to the theme store? A person looks at it first. If it is accepted, anyone can use it, and it is credited to your Discord display name (' + session.name + ").";
+    if (!confirm(ask)) return;
+    publishNote = "Sending…";
+    render();
+    rpc("submit_theme", { theme: { name: t.name, palette: t.palette, background: t.background || null }, existing: existing })
+      .then(function (reply) {
+        draft.published[t.id] = reply.theme_id;
+        dirty = true; // the link between your theme and the store's is part of your settings
+        publishNote = '"' + t.name + '" was sent for review. Save changes to keep track of it.';
+        return loadSubmissions();
+      })
+      .then(render, function (e) {
+        // A theme withdrawn or removed earlier can't be updated: send it as new next time.
+        if (existing && /not yours/.test(e.message)) delete draft.published[t.id];
+        publishNote = "Couldn't send it: " + e.message;
+        render();
+      });
+  }
+
+  function submissionRows() {
+    var out = [el("p", { class: "note", text: "Themes you've sent to the store. Each one is looked at by a person before it's listed, and shows your Discord display name as the author." })];
+    if (publishNote) out.push(el("p", { class: "note", role: "status", text: publishNote }));
+    if (submissions === null) out.push(el("p", { class: "note", text: "Couldn't load your submissions." }));
+    else if (!submissions.length) out.push(el("p", { class: "note", text: "Nothing sent yet. Use Publish next to one of your themes." }));
+    (submissions || []).forEach(function (s) {
+      var state = STATUS[s.status] || s.status;
+      if (s.status === "pending" && s.listed) state = "In the store; an update is waiting for review";
+      if (s.status === "rejected" && s.listed) state = "In the store; the last update was not accepted";
+      if (s.note) state += ": " + s.note;
+      out.push(el("div", { class: "line" }, [
+        el("span", { class: "grow" }, [s.name, el("small", { text: state })]),
+        s.status !== "withdrawn" ? el("button", { type: "button", class: "plain", text: "Withdraw", onclick: function () {
+          if (!confirm('Withdraw "' + s.name + '"? It is taken out of the store.')) return;
+          rpc("withdraw_theme", { target: s.theme_id }).then(loadSubmissions).then(function () { publishNote = "Withdrawn."; render(); }, function (e) { publishNote = "Couldn't withdraw: " + e.message; render(); });
+        } }) : null,
+      ]));
+    });
+    return out;
+  }
+
   var saveButton = null;
   var statusLine = null;
   function updateSave() {
@@ -448,6 +517,7 @@
     ]));
     root.appendChild(row("Theme", themeRows()));
     root.appendChild(row("Your themes", ownThemes()));
+    root.appendChild(row("Published", submissionRows()));
     root.appendChild(row("Plugins", pluginRows()));
     root.appendChild(row("Startup", [
       check("Startup screen", draft.prefs.splash !== false, function (on) { draft.prefs.splash = on; touch(); }),
@@ -500,6 +570,7 @@
       }),
       getJSON(STORE + "themes/index.json").catch(function () { return []; }),
       getJSON(STORE + "plugins/index.json").catch(function () { return []; }),
+      loadSubmissions(),
     ]).then(
       function (results) {
         var rows = results[0];

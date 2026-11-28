@@ -15,3 +15,6 @@ When a named part is added to Prism's dictionary (`src/targets.ts` in
 sign in with Discord and change the Prism settings saved to your account.
 `signed-in.html` is where sign-in lands; it finishes a sign-in started on the
 site, or shows the one-time code for one started in the app.
+
+`review.html` (with `review.js`) is the reviewer's queue for themes sent in
+from accounts. The backend only answers reviewer accounts there.

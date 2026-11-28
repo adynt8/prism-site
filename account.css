@@ -16,6 +16,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 0; }
 .line .grow { flex: 1; min-width: 8em; }
 .line .sw { margin-top: 0; }
+.line small { display: block; color: #6b675d; font-size: 15px; line-height: 1.35; }
 .plugin { padding: 6px 0 10px; border-bottom: 1px solid #d8d2c4; }
 .plugin:last-child { border-bottom: 0; }
 .options { margin: 0 0 4px 32px; padding-left: 14px; border-left: 1px solid #1b1a17; }
