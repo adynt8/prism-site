@@ -22,7 +22,7 @@
   </div>
 
   <h1 class="small">Install Pillar</h1>
-  <p class="intro">Add Pillar to Discord on your iPhone, right here in your browser, or on your Mac with one command.</p>
+  <p class="intro">Add Pillar to Discord on your iPhone, right here in your browser, or on your Mac with one line.</p>
   <p class="aside">Your file never leaves this device. &nbsp; <a href="#mac">On a Mac</a></p>
 
   <div class="row">
@@ -89,15 +89,10 @@
   <div class="row">
     <h2 class="label">Install</h2>
     <div>
-      <ol class="steps">
-        <li>Quit Discord completely (<b>Cmd+Q</b>).</li>
-        <li>In Terminal, run:
-<pre>git clone https://github.com/adynt8/prism-loader
-cd prism-loader/desktop
-./install.sh</pre></li>
-        <li>Open Discord. Pillar is at the bottom of Discord's settings sidebar.</li>
-      </ol>
-      <p class="note">When Discord updates itself, run <code>./install.sh</code> again. <code>./install.sh uninstall</code> removes Pillar.</p>
+      <p>Open Terminal and paste:</p>
+<pre>curl -fsSL https://getpillar.dev/mac.sh | bash</pre>
+      <p>Discord closes, Pillar installs, and Discord opens again. Pillar is at the bottom of Discord's settings sidebar.</p>
+      <p class="note">To remove it, add <code>-s uninstall</code> to the end. <a href="https://github.com/adynt8/prism-loader/tree/main/desktop">What the script does</a></p>
     </div>
   </div>
 
@@ -106,6 +101,7 @@ cd prism-loader/desktop
     <div>
       <ul>
         <li>Adds one line to a small loader file Discord keeps in your user folder. The Discord app itself isn't modified.</li>
+        <li>Adds a small background job that puts that line back when Discord updates itself. It never downloads anything.</li>
         <li>Keeps Pillar's files, log and sign-in in <code>~/Library/Application Support/Prism</code>.</li>
       </ul>
     </div>
