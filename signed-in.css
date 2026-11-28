@@ -1,0 +1,4 @@
+  .code { display: block; font: 20px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 16px; border: 1px solid #1b1a17; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; background: #fbf8f1; }
+  button.copy { font: inherit; font-size: 18px; margin-top: 16px; padding: 12px 22px; border: 1px solid #1b1a17; background: #1b1a17; color: #f3efe6; cursor: pointer; min-height: 48px; }
+  button.copy:active { opacity: .8; }
+  [hidden] { display: none !important; }

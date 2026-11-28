@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src https://uixhvwzeouzxmeftwmdd.supabase.co https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide · Prism</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -66,7 +68,7 @@
         <tr><td>link</td><td>Links</td></tr>
         <tr><td>border</td><td>Dividers and outlines</td></tr>
       </table>
-      <p style="margin-top:14px">Themes are for Discord's dark appearance, so keep backgrounds dark and text light. Status colours, warnings and badges are left as Discord has them.</p>
+      <p class="gap">Themes are for Discord's dark appearance, so keep backgrounds dark and text light. Status colours, warnings and badges are left as Discord has them.</p>
       <p>Change the <code>version</code> whenever you change a colour. That's how phones already using it know to update.</p>
       <p>You don't have to write the file by hand. On the phone, Settings, then Prism, then Themes, then <b>New theme</b> opens a designer: pick each colour, add a picture behind the chat if you want one, and watch a preview as you go. <b>Export as a file</b> saves the result to the Prism folder, ready to share.</p>
     </div>
@@ -101,7 +103,7 @@
         <tr><td>"textStyle": {…}</td><td>Restyle all text. A value like <code>"$colour"</code> is replaced by the setting with that key.</td></tr>
         <tr><td>"when": key</td><td>Only apply the rule while that switch is on. Leave it out to always apply.</td></tr>
       </table>
-      <p style="margin-top:14px">If the part you want isn't on the list, it needs adding to Prism, or you need a code plugin.</p>
+      <p class="gap">If the part you want isn't on the list, it needs adding to Prism, or you need a code plugin.</p>
     </div>
   </div>
 

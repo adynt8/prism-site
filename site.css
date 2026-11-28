@@ -75,3 +75,5 @@
     table.ref td { overflow-wrap: anywhere; }
     h1.small { font-size: 36px; }
   }
+  .gap { margin-top: 14px; }
+  .gap16 { margin-top: 16px; }

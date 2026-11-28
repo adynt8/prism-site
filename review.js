@@ -60,7 +60,7 @@
     box.appendChild(el("label", { class: "field" }, [el("span", { text: "If not accepting" }), why]));
     var act = function (decision) {
       return function () {
-        A.rpc("review_theme", { target: item.theme_id, decision: decision, reviewer_note: why.value.trim() || null }).then(
+        A.rpc("review_theme", { target: item.theme_id, decision: decision, reviewer_note: why.value.trim() || null, seen: item.updated_at }).then(
           function () { note = t.name + ": " + { approve: "approved", reject: "not accepted", remove: "removed from the store" }[decision] + "."; load(); },
           function (e) { note = "Couldn't do that: " + e.message; render(lastItems); },
         );

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src https://uixhvwzeouzxmeftwmdd.supabase.co https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API · Prism</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -182,7 +184,7 @@
         <tr><td><code>tips</code></td><td>Pop-up tips that point at new features.</td></tr>
         <tr><td><code>new-badges</code></td><td>The "NEW" labels on features.</td></tr>
       </table>
-      <p class="note" style="margin-top:14px">Want one that isn't here? Open an issue on <a href="https://github.com/adynt8/prism-store">prism-store</a>.</p>
+      <p class="gap note">Want one that isn't here? Open an issue on <a href="https://github.com/adynt8/prism-store">prism-store</a>.</p>
     </div>
   </div>
 
@@ -252,7 +254,7 @@ var notes = api.storage.get("notes", "");</pre>
         <tr><td>Acts only when you press its button</td><td>It has a button that does something in Discord.</td></tr>
         <tr><td>Nothing leaves your device</td><td>On every listed plugin: none may connect to the internet.</td></tr>
       </table>
-      <p style="margin-top:14px">You don't write these. They're worked out from your files when the plugin is listed, so they always match what the plugin actually does. If you change the script, the labels change with it.</p>
+      <p class="gap">You don't write these. They're worked out from your files when the plugin is listed, so they always match what the plugin actually does. If you change the script, the labels change with it.</p>
       <p>The same check decides whether a plugin can be listed at all. A script is refused if it:</p>
       <ul>
         <li>connects to the internet, opens links or uses the clipboard;</li>

@@ -1,0 +1,11 @@
+  .drop { display: block; border: 1px dashed #1b1a17; padding: 22px 18px; background: #f7f3ea; cursor: pointer; }
+  .drop input { display: block; margin-top: 10px; font: inherit; font-size: 16px; max-width: 100%; }
+  .drop.over { background: #ebe5d6; }
+  #log { font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; margin: 14px 0 0; padding: 12px 14px; border: 1px solid #1b1a17; background: #fbf8f1; }
+  #log:empty { display: none; }
+  .bar { height: 6px; border: 1px solid #1b1a17; margin-top: 12px; }
+  .bar i { display: block; height: 100%; width: 0; background: #1b1a17; }
+  .bar[hidden] { display: none; }
+  a.primary { display: inline-block; text-decoration: none; font-size: 18px; padding: 12px 22px; background: #1b1a17; color: #f3efe6; border: 1px solid #1b1a17; }
+  .problem { color: #8a1f11; }
+  ol.steps li { margin-bottom: 8px; }

@@ -2,25 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src https://uixhvwzeouzxmeftwmdd.supabase.co https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install · Prism</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="description" content="Add Prism to your own copy of Discord, in your browser. Nothing is uploaded.">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="account.css">
-<style>
-  .drop { display: block; border: 1px dashed #1b1a17; padding: 22px 18px; background: #f7f3ea; cursor: pointer; }
-  .drop input { display: block; margin-top: 10px; font: inherit; font-size: 16px; max-width: 100%; }
-  .drop.over { background: #ebe5d6; }
-  #log { font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; margin: 14px 0 0; padding: 12px 14px; border: 1px solid #1b1a17; background: #fbf8f1; }
-  #log:empty { display: none; }
-  .bar { height: 6px; border: 1px solid #1b1a17; margin-top: 12px; }
-  .bar i { display: block; height: 100%; width: 0; background: #1b1a17; }
-  .bar[hidden] { display: none; }
-  a.primary { display: inline-block; text-decoration: none; font-size: 18px; padding: 12px 22px; background: #1b1a17; color: #f3efe6; border: 1px solid #1b1a17; }
-  .problem { color: #8a1f11; }
-  ol.steps li { margin-bottom: 8px; }
-</style>
+<link rel="stylesheet" href="install.css">
 </head>
 <body>
 <div class="page">
@@ -51,7 +41,7 @@
         Choose your Discord IPA
         <input type="file" id="file" accept=".ipa,application/octet-stream,application/zip">
       </label>
-      <label class="check" style="margin-top:14px">
+      <label class="gap check">
         <input type="checkbox" id="strip" checked>
         <span>Remove app extensions (for free Apple IDs)</span>
       </label>
@@ -64,7 +54,7 @@
       <button type="button" class="primary" id="go" disabled>Add Prism</button>
       <div class="bar" id="bar" hidden><i id="fill"></i></div>
       <div id="log" role="status" aria-live="polite"></div>
-      <p id="result" style="margin-top:16px" hidden><a class="primary" id="save" download>Save the patched IPA</a></p>
+      <p id="result" class="gap16" hidden><a class="primary" id="save" download>Save the patched IPA</a></p>
       <p class="note" id="loader"></p>
     </div>
   </div>
@@ -95,95 +85,6 @@
 
 </div>
 <script src="patcher.js"></script>
-<script>
-(function () {
-  "use strict";
-  var DIST = "https://raw.githubusercontent.com/adynt8/prism-loader/dist/";
-  var $ = function (id) { return document.getElementById(id); };
-  var file = null;
-  var busy = false;
-  var url = null;
-
-  function say(line, problem) {
-    var row = document.createElement("div");
-    row.textContent = line;
-    if (problem) row.className = "problem";
-    $("log").appendChild(row);
-  }
-  function update() {
-    $("go").disabled = busy || !file;
-    $("go").textContent = busy ? "Working…" : "Add Prism";
-  }
-  function choose(f) {
-    file = f || null;
-    $("log").textContent = "";
-    $("result").hidden = true;
-    if (file) say("Chosen: " + file.name + " (" + (file.size / 1048576).toFixed(1) + " MB)");
-    update();
-  }
-  $("file").addEventListener("change", function () { choose($("file").files[0]); });
-  var drop = $("drop");
-  ["dragenter", "dragover"].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
-  ["dragleave", "drop"].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
-  drop.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files[0]) choose(e.dataTransfer.files[0]); });
-
-  function hex(buffer) {
-    return Array.prototype.map.call(new Uint8Array(buffer), function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("");
-  }
-
-  /** Downloads the current Prism.dylib and checks it arrived intact. */
-  async function getDylib() {
-    var fresh = "?t=" + Date.now();
-    var info = await (await fetch(DIST + "info.json" + fresh, { cache: "no-store" })).json();
-    var res = await fetch(DIST + "Prism.dylib" + fresh, { cache: "no-store" });
-    if (!res.ok) throw new Error("Couldn't download Prism (HTTP " + res.status + ")");
-    var bytes = new Uint8Array(await res.arrayBuffer());
-    if (hex(await crypto.subtle.digest("SHA-256", bytes)) !== info.sha256) throw new Error("Prism didn't download intact. Try again.");
-    return { bytes: bytes, info: info };
-  }
-
-  $("go").addEventListener("click", async function () {
-    if (busy || !file) return;
-    busy = true;
-    update();
-    $("log").textContent = "";
-    $("result").hidden = true;
-    $("bar").hidden = false;
-    $("fill").style.width = "0";
-    if (url) URL.revokeObjectURL(url);
-    try {
-      say("Getting Prism");
-      var dylib = await getDylib();
-      say("Prism loader " + dylib.info.version);
-      var result = await PrismPatcher.patch(file, dylib.bytes, {
-        stripExtensions: $("strip").checked,
-        log: say,
-        progress: function (f) { $("fill").style.width = Math.round(f * 100) + "%"; },
-      });
-      $("fill").style.width = "100%";
-      var name = file.name.replace(/\.ipa$/i, "").replace(/-Prism$/i, "") + "-Prism.ipa";
-      url = URL.createObjectURL(result.blob);
-      $("save").href = url;
-      $("save").download = name;
-      $("save").textContent = "Save " + name + " (" + (result.blob.size / 1048576).toFixed(1) + " MB)";
-      $("result").hidden = false;
-      say("Done. Removed " + result.removed.length + " file" + (result.removed.length === 1 ? "" : "s") + " that are no longer needed.");
-      if (result.bundleId !== "com.hammerandchisel.discord") say("This didn't look like Discord (" + result.bundleId + "). Prism may not work in it.", true);
-    } catch (e) {
-      say((e && e.message) || String(e), true);
-      if (!e || e.name !== "PatchError") say("If this keeps happening, the patch script on a computer does the same job.", true);
-    }
-    $("bar").hidden = true;
-    busy = false;
-    update();
-  });
-
-  fetch(DIST + "info.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(
-    function (info) { $("loader").textContent = "Prism loader " + info.version; },
-    function () { $("loader").textContent = "Couldn't reach the Prism download."; },
-  );
-  update();
-})();
-</script>
+<script src="install.js"></script>
 </body>
 </html>

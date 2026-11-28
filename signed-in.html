@@ -2,18 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src https://uixhvwzeouzxmeftwmdd.supabase.co https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in · Prism</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="site.css">
-<style>
-  .code { display: block; font: 20px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 16px; border: 1px solid #1b1a17; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; background: #fbf8f1; }
-  button.copy { font: inherit; font-size: 18px; margin-top: 16px; padding: 12px 22px; border: 1px solid #1b1a17; background: #1b1a17; color: #f3efe6; cursor: pointer; min-height: 48px; }
-  button.copy:active { opacity: .8; }
-  [hidden] { display: none !important; }
-</style>
+<link rel="stylesheet" href="signed-in.css">
 </head>
 <body>
 <div class="page">
@@ -29,7 +25,7 @@
       <div>
         <span class="code" id="code"></span>
         <button class="copy" id="copy" type="button">Copy code</button>
-        <p class="note" id="copied" role="status" style="margin-top:14px"></p>
+        <p class="gap note" id="copied" role="status"></p>
       </div>
     </div>
   </div>
@@ -42,41 +38,6 @@
 
 </div>
 <script src="account.js"></script>
-<script>
-  (function () {
-    var query = new URLSearchParams(location.search);
-    var code = query.get("code") || "";
-    var error = query.get("error_description") || query.get("error") || "";
-    // Take the code out of the address bar and history once it's on the page.
-    try { history.replaceState(null, "", location.pathname); } catch (e) {}
-    var showCode = function () {
-      document.getElementById("code").textContent = code;
-      document.getElementById("ok").hidden = false;
-    };
-    if (/^[A-Za-z0-9-]{8,200}$/.test(code)) {
-      // A sign-in started on this site finishes here; one started in the app shows its code.
-      window.PrismAccount.finishWebSignIn(code).then(
-        function (done) {
-          if (done) location.replace("account.html");
-          else showCode();
-        },
-        function () {
-          // Not this browser's sign-in after all: it belongs to the app.
-          showCode();
-        }
-      );
-      document.getElementById("copy").addEventListener("click", function () {
-        var said = document.getElementById("copied");
-        var done = function () { said.textContent = "Copied."; };
-        var manual = function () { said.textContent = "Press and hold the code to copy it."; };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, manual);
-        else manual();
-      });
-    } else {
-      if (error) document.getElementById("why").textContent = "Sign-in was cancelled or refused: " + error.slice(0, 200);
-      document.getElementById("bad").hidden = false;
-    }
-  })();
-</script>
+<script src="signed-in.js"></script>
 </body>
 </html>
