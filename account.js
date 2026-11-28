@@ -379,6 +379,14 @@
           touch();
         }, m.description),
       );
+      if (Array.isArray(m.privacy) && m.privacy.length) {
+        var labels = el("ul", { class: "privacy", "aria-label": "What " + m.name + " does and can see" });
+        m.privacy.slice(0, 12).forEach(function (l) {
+          if (l && typeof l.title === "string") labels.appendChild(el("li", {}, [l.title, typeof l.detail === "string" ? el("small", { text: l.detail }) : null]));
+        });
+        var about = el("details", { class: "about" }, [el("summary", { text: "What it does and can see" }), labels]);
+        box.appendChild(about);
+      }
       if (mine) {
         var options = el("div", { class: "options" });
         options.appendChild(check("Switched on", mine.enabled !== false, function (on) { mine.enabled = on; touch(); }));

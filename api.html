@@ -240,6 +240,33 @@ var notes = api.storage.get("notes", "");</pre>
     </div>
   </div>
 
+  <div class="row" id="privacy">
+    <h2 class="label">Privacy labels</h2>
+    <div>
+      <p>Every listed plugin shows a short list of what it does and what it can see, before anyone installs it:</p>
+      <table>
+        <tr><td>No code</td><td>A rules plugin. It can't run anything of its own.</td></tr>
+        <tr><td>Runs code</td><td>It has a script, read by a reviewer.</td></tr>
+        <tr><td>Changes how text looks</td><td>Restyles text without reading what it says.</td></tr>
+        <tr><td>Reads text on your screen</td><td>Its script looks at text to decide what to change.</td></tr>
+        <tr><td>Reads from Discord: …</td><td>Which of Discord's data it looks at, in plain words.</td></tr>
+        <tr><td>Acts only when you press its button</td><td>It has a button that does something in Discord.</td></tr>
+        <tr><td>Nothing leaves your device</td><td>On every listed plugin: none may connect to the internet.</td></tr>
+      </table>
+      <p style="margin-top:14px">You don't write these. They're worked out from your files when the plugin is listed, so they always match what the plugin actually does. If you change the script, the labels change with it.</p>
+      <p>The same check decides whether a plugin can be listed at all. A script is refused if it:</p>
+      <ul>
+        <li>connects to the internet, opens links or uses the clipboard;</li>
+        <li>builds or loads more code while running;</li>
+        <li>reaches around <code>api</code> to get at Discord or Prism directly;</li>
+        <li>reads Discord data by a name that isn't written out plainly, or data that has no plain description yet;</li>
+        <li>contains encoded or scrambled text, or mentions tokens or passwords;</li>
+        <li>does something in Discord without a button for the user to press.</li>
+      </ul>
+      <p class="note">The check reads your code; it isn't a guarantee on its own. A person still reads every script before it's listed.</p>
+    </div>
+  </div>
+
   <div class="row" id="advanced">
     <h2 class="label">Advanced</h2>
     <div>

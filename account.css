@@ -19,6 +19,11 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .line small { display: block; color: #6b675d; font-size: 15px; line-height: 1.35; }
 .plugin { padding: 6px 0 10px; border-bottom: 1px solid #d8d2c4; }
 .plugin:last-child { border-bottom: 0; }
+.about { margin: 0 0 6px 32px; font-size: 16px; }
+.about summary { cursor: pointer; color: #6b675d; min-height: 32px; }
+.privacy { list-style: none; margin: 6px 0 8px; padding: 0 0 0 14px; border-left: 1px solid #1b1a17; }
+.privacy li { padding: 4px 0; }
+.privacy small { display: block; color: #6b675d; font-size: 15px; line-height: 1.35; }
 .options { margin: 0 0 4px 32px; padding-left: 14px; border-left: 1px solid #1b1a17; }
 .field { display: block; margin: 12px 0; }
 .field > span { display: block; font-size: 15px; color: #6b675d; margin-bottom: 4px; }
