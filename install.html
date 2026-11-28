@@ -22,8 +22,8 @@
   </div>
 
   <h1 class="small">Install Pillar</h1>
-  <p class="intro">Add Pillar to your own copy of Discord, right here in your browser.</p>
-  <p class="aside">Your file never leaves this device.</p>
+  <p class="intro">Add Pillar to Discord on your iPhone, right here in your browser, or on your Mac with one command.</p>
+  <p class="aside">Your file never leaves this device. &nbsp; <a href="#mac">On a Mac</a></p>
 
   <div class="row">
     <h2 class="label">You'll need</h2>
@@ -81,6 +81,33 @@
         <li>Removes the purchase record that names the Apple ID that downloaded it.</li>
       </ul>
       <p class="note">Or use the <a href="https://github.com/adynt8/prism-loader">patch script</a> on a computer.</p>
+    </div>
+  </div>
+
+  <h1 class="small" id="mac">On a Mac</h1>
+
+  <div class="row">
+    <h2 class="label">Install</h2>
+    <div>
+      <ol class="steps">
+        <li>Quit Discord completely (<b>Cmd+Q</b>).</li>
+        <li>In Terminal, run:
+<pre>git clone https://github.com/adynt8/prism-loader
+cd prism-loader/desktop
+./install.sh</pre></li>
+        <li>Open Discord. Pillar is at the bottom of Discord's settings sidebar.</li>
+      </ol>
+      <p class="note">When Discord updates itself, run <code>./install.sh</code> again. <code>./install.sh uninstall</code> removes Pillar.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <h2 class="label">What it changes</h2>
+    <div>
+      <ul>
+        <li>Adds one line to a small loader file Discord keeps in your user folder. The Discord app itself isn't modified.</li>
+        <li>Keeps Pillar's files, log and sign-in in <code>~/Library/Application Support/Prism</code>.</li>
+      </ul>
     </div>
   </div>
 
