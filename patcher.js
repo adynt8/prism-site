@@ -1,4 +1,4 @@
-// Prism's patcher, for the browser. Adds Prism.dylib to a decrypted Discord
+// Pillar's patcher, for the browser. Adds Prism.dylib to a decrypted Discord
 // IPA the same way tools/prism-patch.py in adynt8/prism-loader does:
 //
 //   1. refuses the IPA if anything in it is still FairPlay-encrypted
@@ -20,7 +20,7 @@
   var DYLIB_NAME = "Prism.dylib";
   var LOAD_PATH = "@executable_path/Frameworks/" + DYLIB_NAME;
   var DISCORD_BUNDLE_ID = "com.hammerandchisel.discord";
-  var LOCAL_NETWORK_REASON = "Prism uses your local network to load plugins from a development server on your computer.";
+  var LOCAL_NETWORK_REASON = "Pillar uses your local network to load plugins from a development server on your computer.";
 
   var MH_MAGIC_64 = 0xfeedfacf;
   var MH_MAGIC = 0xfeedface;
@@ -304,7 +304,7 @@
 
   /**
    * Patches the start of the main executable (a thin arm64 Mach-O) in place:
-   * removes the old code signature's load command and adds one for Prism.
+   * removes the old code signature's load command and adds one for Pillar.
    * `head` must hold the whole header and load commands plus some padding.
    * Returns { added, keep } where keep is how many bytes of the file to keep
    * (less than `total` when the old signature at the end is dropped).
@@ -373,12 +373,12 @@
     var used = dv.getUint32(20, true);
     var space = first - (HEADER_64 + used);
     if (space < cmdsize) {
-      throw PatchError("there isn't enough free room in the app's header for Prism's entry (" + space + " bytes free, " + cmdsize + " needed)");
+      throw PatchError("there isn't enough free room in the app's header for Pillar's entry (" + space + " bytes free, " + cmdsize + " needed)");
     }
     var at = HEADER_64 + used;
     if (at + cmdsize > head.length) throw PatchError("the app's header is larger than expected");
     for (var j = at; j < at + cmdsize; j++) {
-      if (head[j]) throw PatchError("the app's header padding isn't empty, so Prism won't write into it");
+      if (head[j]) throw PatchError("the app's header padding isn't empty, so Pillar won't write into it");
     }
     dv.setUint32(at, LC_LOAD_DYLIB, true);
     dv.setUint32(at + 4, cmdsize, true);
@@ -855,21 +855,21 @@
     }
     if (encrypted.length) {
       throw PatchError(
-        "This IPA is still encrypted (" + encrypted.slice(0, 5).join(", ") + "). Prism only works on a decrypted IPA that you dumped from your own device.",
+        "This IPA is still encrypted (" + encrypted.slice(0, 5).join(", ") + "). Pillar only works on a decrypted IPA that you dumped from your own device.",
       );
     }
 
-    log("Adding Prism to the app");
+    log("Adding Pillar to the app");
     var main;
     try {
       main = await patchExecutable(file, mainEntry, options.progress);
     } catch (e) {
       if (e && e.message === "ENCRYPTED") {
-        throw PatchError("This IPA is still encrypted (" + executable + "). Prism only works on a decrypted IPA that you dumped from your own device.");
+        throw PatchError("This IPA is still encrypted (" + executable + "). Pillar only works on a decrypted IPA that you dumped from your own device.");
       }
       throw e;
     }
-    log(main.added ? "Added Prism's entry to the app" : "Prism's entry was already there (this IPA was patched before)");
+    log(main.added ? "Added Pillar's entry to the app" : "Pillar's entry was already there (this IPA was patched before)");
 
     var plistBytes = writePlist(editInfoPlist(plist));
     var plistPacked = await deflate(plistBytes);

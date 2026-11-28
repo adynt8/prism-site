@@ -14,7 +14,7 @@
   }
   function update() {
     $("go").disabled = busy || !file;
-    $("go").textContent = busy ? "Working…" : "Add Prism";
+    $("go").textContent = busy ? "Working…" : "Add Pillar";
   }
   function choose(f) {
     file = f || null;
@@ -41,10 +41,10 @@
   /** Downloads Prism.dylib and checks it is exactly the pinned build. */
   async function getDylib() {
     var res = await fetch(DIST + "Prism.dylib?t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) throw new Error("Couldn't download Prism (HTTP " + res.status + ")");
+    if (!res.ok) throw new Error("Couldn't download Pillar (HTTP " + res.status + ")");
     var bytes = new Uint8Array(await res.arrayBuffer());
     if (hex(await crypto.subtle.digest("SHA-256", bytes)) !== LOADER.sha256) {
-      throw new Error("The Prism download isn't the build this page expects, so it wasn't used. Try again later.");
+      throw new Error("The Pillar download isn't the build this page expects, so it wasn't used. Try again later.");
     }
     return { bytes: bytes, info: LOADER };
   }
@@ -59,23 +59,23 @@
     $("fill").style.width = "0";
     if (url) URL.revokeObjectURL(url);
     try {
-      say("Getting Prism");
+      say("Getting Pillar");
       var dylib = await getDylib();
-      say("Prism loader " + dylib.info.version);
+      say("Pillar loader " + dylib.info.version);
       var result = await PrismPatcher.patch(file, dylib.bytes, {
         stripExtensions: $("strip").checked,
         log: say,
         progress: function (f) { $("fill").style.width = Math.round(f * 100) + "%"; },
       });
       $("fill").style.width = "100%";
-      var name = file.name.replace(/\.ipa$/i, "").replace(/-Prism$/i, "") + "-Prism.ipa";
+      var name = file.name.replace(/\.ipa$/i, "").replace(/-Pillar$/i, "") + "-Pillar.ipa";
       url = URL.createObjectURL(result.blob);
       $("save").href = url;
       $("save").download = name;
       $("save").textContent = "Save " + name + " (" + (result.blob.size / 1048576).toFixed(1) + " MB)";
       $("result").hidden = false;
       say("Done. Removed " + result.removed.length + " file" + (result.removed.length === 1 ? "" : "s") + " that are no longer needed.");
-      if (result.bundleId !== "com.hammerandchisel.discord") say("This didn't look like Discord (" + result.bundleId + "). Prism may not work in it.", true);
+      if (result.bundleId !== "com.hammerandchisel.discord") say("This didn't look like Discord (" + result.bundleId + "). Pillar may not work in it.", true);
     } catch (e) {
       say((e && e.message) || String(e), true);
       if (!e || e.name !== "PatchError") say("If this keeps happening, the patch script on a computer does the same job.", true);
@@ -85,6 +85,6 @@
     update();
   });
 
-  $("loader").textContent = "Prism loader " + LOADER.version;
+  $("loader").textContent = "Pillar loader " + LOADER.version;
   update();
 })();

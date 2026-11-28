@@ -1,6 +1,6 @@
-// Prism accounts on the web: sign in with Discord, then view and change the
+// Pillar accounts on the web: sign in with Discord, then view and change the
 // settings saved to your account. The phone picks changes up with
-// "Load from account". No libraries; talks to the Prism backend directly.
+// "Load from account". No libraries; talks to the Pillar backend directly.
 //
 // As in the app: the reply to a sign-in also carries the Discord
 // authorisation the backend obtained. It is ignored here and never stored.
@@ -53,10 +53,10 @@
     });
   }
 
-  /** Keeps Prism's own session from a sign-in reply; everything else is dropped. */
+  /** Keeps Pillar's own session from a sign-in reply; everything else is dropped. */
   function adopt(reply, previous) {
     if (!reply || typeof reply.access_token !== "string" || typeof reply.refresh_token !== "string" || !reply.user || typeof reply.user.id !== "string") {
-      throw new Error("The sign-in reply wasn't what Prism expected");
+      throw new Error("The sign-in reply wasn't what Pillar expected");
     }
     var meta = reply.user.user_metadata || {};
     var claims = meta.custom_claims || {};

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Prism">
-  <!-- Three bands, cut in from the right along the slope of the left edge. One plain path, so it stays sharp at any size. -->
-  <path fill="#1b1a17" d="M60 12 78.49 44H61.5L58 50H81.96L94.67 72H45.3L41.9 78H98.13L112 102H8Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Pillar">
+  <!-- The triangle as three pillars. One plain path, so it stays sharp at any size. -->
+  <path fill="#1b1a17" d="M8 102 41 44.88V102Z M48 102V32.77L60 12 72 32.77V102Z M79 102V44.88L112 102Z"/>
 </svg>

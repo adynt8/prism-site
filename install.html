@@ -5,9 +5,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src https://uixhvwzeouzxmeftwmdd.supabase.co https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install · Prism</title>
+<title>Install · Pillar</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="Add Prism to your own copy of Discord, in your browser. Nothing is uploaded.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Add Pillar to your own copy of Discord, in your browser. Nothing is uploaded.">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="account.css">
 <link rel="stylesheet" href="install.css">
@@ -16,12 +17,12 @@
 <div class="page">
 
   <div class="top">
-    <a class="home" href="./"><img src="logo.svg" alt="">Prism</a>
+    <a class="home" href="./"><img src="logo.svg" alt="">Pillar</a>
     <nav><a href="install.html">Install</a><a href="guide.html">Guide</a><a href="api.html">API</a><a href="account.html">Account</a></nav>
   </div>
 
-  <h1 class="small">Install Prism</h1>
-  <p class="intro">Add Prism to your own copy of Discord, right here in your browser.</p>
+  <h1 class="small">Install Pillar</h1>
+  <p class="intro">Add Pillar to your own copy of Discord, right here in your browser.</p>
   <p class="aside">Your file never leaves this device.</p>
 
   <div class="row">
@@ -51,7 +52,7 @@
   <div class="row">
     <h2 class="label">2. Patch</h2>
     <div>
-      <button type="button" class="primary" id="go" disabled>Add Prism</button>
+      <button type="button" class="primary" id="go" disabled>Add Pillar</button>
       <div class="bar" id="bar" hidden><i id="fill"></i></div>
       <div id="log" role="status" aria-live="polite"></div>
       <p id="result" class="gap16" hidden><a class="primary" id="save" download>Save the patched IPA</a></p>
@@ -63,9 +64,9 @@
     <h2 class="label">3. Install</h2>
     <div>
       <ol class="steps">
-        <li>Open SideStore or AltStore, tap <b>+</b>, and choose the file you just saved (it ends in <code>-Prism.ipa</code>).</li>
+        <li>Open SideStore or AltStore, tap <b>+</b>, and choose the file you just saved (it ends in <code>-Pillar.ipa</code>).</li>
         <li>Remove the App Store Discord first.</li>
-        <li>Open Discord and sign in as usual. Prism is under <b>Settings</b>, near the top.</li>
+        <li>Open Discord and sign in as usual. Pillar is under <b>Settings</b>, near the top.</li>
       </ol>
     </div>
   </div>
@@ -75,7 +76,7 @@
     <div>
       <ul>
         <li>Adds one file, <code>Prism.dylib</code>, and tells the app to load it.</li>
-        <li>Lets the Files app see Prism's folder, so you can read its log.</li>
+        <li>Lets the Files app see Pillar's folder, so you can read its log.</li>
         <li>Removes the old signature, because SideStore or AltStore signs the app again as yours.</li>
         <li>Removes the purchase record that names the Apple ID that downloaded it.</li>
       </ul>

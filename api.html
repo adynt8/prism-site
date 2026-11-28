@@ -5,16 +5,17 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src https://uixhvwzeouzxmeftwmdd.supabase.co https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>API · Prism</title>
+<title>API · Pillar</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="What a Prism theme or plugin can contain, with an example of each.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="What a Pillar theme or plugin can contain, with an example of each.">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div class="page">
 
   <div class="top">
-    <a class="home" href="./"><img src="logo.svg" alt="">Prism</a>
+    <a class="home" href="./"><img src="logo.svg" alt="">Pillar</a>
     <nav><a href="install.html">Install</a><a href="guide.html">Guide</a><a href="api.html">API</a><a href="account.html">Account</a></nav>
   </div>
 
@@ -96,7 +97,7 @@
   <div class="row" id="settings">
     <h2 class="label">Settings</h2>
     <div>
-      <p>Each setting is one entry in the <code>settings</code> list. Prism draws it and remembers what the user picked. There are three kinds.</p>
+      <p>Each setting is one entry in the <code>settings</code> list. Pillar draws it and remembers what the user picked. There are three kinds.</p>
 
       <h3>A switch</h3>
 <pre>{ "key": "typing", "label": "Hide the typing line",
@@ -197,7 +198,7 @@
     // runs when the plugin is switched on
   }
 } };</pre>
-      <p>Everything you do goes through <code>api</code>. When the plugin is switched off, Prism undoes all of it for you. When a setting changes, Prism restarts the plugin.</p>
+      <p>Everything you do goes through <code>api</code>. When the plugin is switched off, Pillar undoes all of it for you. When a setting changes, Pillar restarts the plugin.</p>
       <p>Scripts are written for one platform. Add <code>"platforms": ["ios"]</code> to the plugin file so people know where it works.</p>
 
       <h3>Read a setting</h3>
@@ -259,7 +260,7 @@ var notes = api.storage.get("notes", "");</pre>
       <ul>
         <li>connects to the internet, opens links or uses the clipboard;</li>
         <li>builds or loads more code while running;</li>
-        <li>reaches around <code>api</code> to get at Discord or Prism directly;</li>
+        <li>reaches around <code>api</code> to get at Discord or Pillar directly;</li>
         <li>reads Discord data by a name that isn't written out plainly, or data that has no plain description yet;</li>
         <li>contains encoded or scrambled text, or mentions tokens or passwords;</li>
         <li>does something in Discord without a button for the user to press.</li>
@@ -267,7 +268,7 @@ var notes = api.storage.get("notes", "");</pre>
       <p class="note">The check reads your code; it isn't a guarantee on its own. A person still reads every script before it's listed.</p>
 
       <h3>While a script runs</h3>
-      <p>Scripts are off for a user until they turn on "Plugins that run code"; plugins made only of rules always run. Once a script is running, Prism watches it. A script that asks for the user's Discord login, makes a network request, opens a socket or opens a link is refused, stopped at once and can't be turned back on in that version. Searching for the part of Discord that holds the login simply finds nothing.</p>
+      <p>Scripts are off for a user until they turn on "Plugins that run code"; plugins made only of rules always run. Once a script is running, Pillar watches it. A script that asks for the user's Discord login, makes a network request, opens a socket or opens a link is refused, stopped at once and can't be turned back on in that version. Searching for the part of Discord that holds the login simply finds nothing.</p>
       <p>Saving with <code>api.storage</code> and writing with <code>api.logger</code> are fine; they aren't network access.</p>
     </div>
   </div>
@@ -294,7 +295,7 @@ var members = counts.getMemberCount(serverId);</pre>
 <pre>api.patcher.after(thing, "render", function (args, result) {
   return result;   // or something else to use instead
 });</pre>
-      <p><code>before</code> runs first and can change the arguments. <code>after</code> can change the result. <code>instead</code> replaces the function and is given the original to call. If your code throws, Prism logs it and Discord carries on as normal.</p>
+      <p><code>before</code> runs first and can change the arguments. <code>after</code> can change the result. <code>instead</code> replaces the function and is given the original to call. If your code throws, Pillar logs it and Discord carries on as normal.</p>
 
       <h3>After waiting for something</h3>
 <pre>if (!api.active) return;</pre>

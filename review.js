@@ -99,7 +99,7 @@
       function (rows) { render(Array.isArray(rows) ? rows : []); },
       function (e) {
         root.textContent = "";
-        root.appendChild(el("p", { class: "intro", text: /Reviewers only/.test(e.message) ? "This page is for Prism's reviewers." : "Couldn't load the queue: " + e.message }));
+        root.appendChild(el("p", { class: "intro", text: /Reviewers only/.test(e.message) ? "This page is for Pillar's reviewers." : "Couldn't load the queue: " + e.message }));
       },
     );
   }

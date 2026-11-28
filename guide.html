@@ -5,20 +5,21 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src https://uixhvwzeouzxmeftwmdd.supabase.co https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guide · Prism</title>
+<title>Guide · Pillar</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="How to make a theme and a plugin for Prism.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="How to make a theme and a plugin for Pillar.">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div class="page">
 
   <div class="top">
-    <a class="home" href="./"><img src="logo.svg" alt="">Prism</a>
+    <a class="home" href="./"><img src="logo.svg" alt="">Pillar</a>
     <nav><a href="install.html">Install</a><a href="guide.html">Guide</a><a href="api.html">API</a><a href="account.html">Account</a></nav>
   </div>
 
-  <h1 class="small">Making things for Prism</h1>
+  <h1 class="small">Making things for Pillar</h1>
   <p class="intro">A theme, a plugin with no code, and a plugin with code. Each takes one or two small files.</p>
 
   <div class="row">
@@ -26,8 +27,8 @@
     <div>
       <p>What you make falls into one of three tiers. The tier decides how far it travels.</p>
       <table>
-        <tr><td>Tier 1<br><span class="tier">Themes</span></td><td>Ten colours in a file. No code. Works anywhere Prism runs.</td></tr>
-        <tr><td>Tier 2<br><span class="tier">Rules plugins</span></td><td>A list of things to hide, show or restyle, written with Prism's names for parts of Discord. No code. Works anywhere Prism knows those names.</td></tr>
+        <tr><td>Tier 1<br><span class="tier">Themes</span></td><td>Ten colours in a file. No code. Works anywhere Pillar runs.</td></tr>
+        <tr><td>Tier 2<br><span class="tier">Rules plugins</span></td><td>A list of things to hide, show or restyle, written with Pillar's names for parts of Discord. No code. Works anywhere Pillar knows those names.</td></tr>
         <tr><td>Tier 3<br><span class="tier">Code plugins</span></td><td>A script that can do anything the API allows. Written for one platform at a time.</td></tr>
       </table>
     </div>
@@ -70,7 +71,7 @@
       </table>
       <p class="gap">Themes are for Discord's dark appearance, so keep backgrounds dark and text light. Status colours, warnings and badges are left as Discord has them.</p>
       <p>Change the <code>version</code> whenever you change a colour. That's how phones already using it know to update.</p>
-      <p>You don't have to write the file by hand. On the phone, Settings, then Prism, then Themes, then <b>New theme</b> opens a designer: pick each colour, add a picture behind the chat if you want one, and watch a preview as you go. <b>Export as a file</b> saves the result to the Prism folder, ready to share.</p>
+      <p>You don't have to write the file by hand. On the phone, Settings, then Pillar, then Themes, then <b>New theme</b> opens a designer: pick each colour, add a picture behind the chat if you want one, and watch a preview as you go. <b>Export as a file</b> saves the result to the Prism folder, ready to share.</p>
     </div>
   </div>
 
@@ -95,7 +96,7 @@
     { "hide": "server-tags", "when": "tags" }
   ]
 }</pre>
-      <p><code>typing-indicator</code> and <code>server-tags</code> are Prism's names for those parts of Discord. The <a href="api.html#targets">full list is on the API page</a>. Because the plugin never mentions how Discord is built, it keeps working when Discord changes, and it will work on desktop.</p>
+      <p><code>typing-indicator</code> and <code>server-tags</code> are Pillar's names for those parts of Discord. The <a href="api.html#targets">full list is on the API page</a>. Because the plugin never mentions how Discord is built, it keeps working when Discord changes, and it will work on desktop.</p>
       <p>Each rule does one thing:</p>
       <table class="ref">
         <tr><td>"hide": name</td><td>Stop that part of Discord from showing.</td></tr>
@@ -103,7 +104,7 @@
         <tr><td>"textStyle": {…}</td><td>Restyle all text. A value like <code>"$colour"</code> is replaced by the setting with that key.</td></tr>
         <tr><td>"when": key</td><td>Only apply the rule while that switch is on. Leave it out to always apply.</td></tr>
       </table>
-      <p class="gap">If the part you want isn't on the list, it needs adding to Prism, or you need a code plugin.</p>
+      <p class="gap">If the part you want isn't on the list, it needs adding to Pillar, or you need a code plugin.</p>
     </div>
   </div>
 
@@ -141,12 +142,12 @@
       <p><code>start</code> runs when the plugin is switched on. You don't need to write a <code>stop</code>: anything done through <code>api</code> is undone for you when the plugin is switched off, and the plugin restarts when one of its settings changes.</p>
       <p>Write plain JavaScript. No <code>class</code> syntax, no <code>import</code>, no build step.</p>
       <h3>Finding the part you want to change</h3>
-      <p>Code plugins can go beyond Prism's named parts and target Discord's own components. To find what one is called:</p>
+      <p>Code plugins can go beyond Pillar's named parts and target Discord's own components. To find what one is called:</p>
       <ol class="steps">
-        <li>In Discord, open Settings, then Prism, and turn on <b>Record screens</b>.</li>
+        <li>In Discord, open Settings, then Pillar, and turn on <b>Record screens</b>.</li>
         <li>Visit the screen you want to change.</li>
-        <li>Go back to Prism and tap <b>Export diagnostics</b>.</li>
-        <li>In the Files app, open Discord, then Prism, then <code>debug/components.json</code>. It lists every part that appeared, with the inputs each one takes.</li>
+        <li>Go back to Pillar and tap <b>Export diagnostics</b>.</li>
+        <li>In the Files app, open Discord, then Pillar, then <code>debug/components.json</code>. It lists every part that appeared, with the inputs each one takes.</li>
       </ol>
       <p>Those names belong to one version of Discord on one platform. Discord renames them from time to time, and a plugin that uses them will need updating when it does. That's the cost of tier 3.</p>
     </div>
@@ -155,11 +156,11 @@
   <div class="row">
     <h2 class="label">Trying it</h2>
     <div>
-      <p>Prism reads plugins and themes from a folder on the web. To try your own before sharing them, point Prism at a folder of yours.</p>
+      <p>Pillar reads plugins and themes from a folder on the web. To try your own before sharing them, point Pillar at a folder of yours.</p>
       <ol class="steps">
         <li>Put your files in a public place, such as a GitHub repository, in a folder called <code>plugins</code> (and <code>themes</code>, beside it, for themes).</li>
         <li>In each folder add an <code>index.json</code>: a list containing the contents of each description file. For a code plugin, add <code>"main": "spaced.js"</code> to its entry.</li>
-        <li>On the phone, in the Files app, open Discord, then Prism, and create or edit <code>runtime.json</code>:
+        <li>On the phone, in the Files app, open Discord, then Pillar, and create or edit <code>runtime.json</code>:
 <pre>{ "store": "https://raw.githubusercontent.com/you/your-repo/main/plugins/index.json" }</pre></li>
         <li>Reopen Discord. Your plugins are under Browse plugins, and your themes are in the theme list.</li>
       </ol>

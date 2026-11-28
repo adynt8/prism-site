@@ -1,4 +1,4 @@
-  // The palettes Prism ships: darkest background to accent.
+  // The palettes Pillar ships: darkest background to accent.
   var THEMES = [
     ["Rosé Pine", ["#14121f", "#1f1d2e", "#191724", "#26233a", "#908caa", "#e0def4", "#9ccfd8", "#c4a7e7"]],
     ["Catppuccin Mocha", ["#11111b", "#181825", "#1e1e2e", "#313244", "#a6adc8", "#cdd6f4", "#89b4fa", "#cba6f7"]],
