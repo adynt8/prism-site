@@ -128,7 +128,9 @@
     var out = [];
     var ios = !Array.isArray(m.platforms) || !m.platforms.length || m.platforms.indexOf("ios") !== -1;
     if (ios) out.push("iPhone");
-    if (!m.main || m.desktop) out.push("Mac", "Windows");
+    var listed = Array.isArray(m.platforms) && m.platforms.length;
+    var desktop = m.desktop || (!m.main && (!listed || m.platforms.indexOf("desktop") !== -1));
+    if (desktop) out.push("Mac", "Windows");
     return out;
   }
 
