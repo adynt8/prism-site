@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · Pillar</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Every theme and plugin in Pillar's store.">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a class="home" href="./"><img src="logo.svg" alt="">Pillar</a>
+    <nav><a href="gallery.html">Gallery</a><a href="install.html">Install</a><a href="guide.html">Guide</a><a href="api.html">API</a><a href="account.html">Account</a></nav>
+  </div>
+
+  <h1 class="small">Gallery</h1>
+  <p class="aside" id="signed" role="status">Loading the store…</p>
+
+  <div class="row">
+    <h2 class="label" id="themes-label">Themes</h2>
+    <div>
+      <div class="themes" id="themes" aria-labelledby="themes-label"></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <h2 class="label" id="plugins-label">Plugins</h2>
+    <div>
+      <ul class="plugins" id="plugins" aria-labelledby="plugins-label"></ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <h2 class="label">Get one</h2>
+    <div>
+      <p>In Discord, open Pillar, then Themes or Plugins. Everything here is there too.</p>
+    </div>
+  </div>
+</div>
+<script src="gallery.js"></script>
+</body>
+</html>
