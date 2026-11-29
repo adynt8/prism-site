@@ -20,15 +20,14 @@
   </div>
 
   <h1 class="small">API</h1>
-  <p class="intro">What you can put in a theme or plugin, with an example of each.</p>
+  <p class="intro">What you can put in a theme or a plugin, with an example of each.</p>
 
   <div class="row">
     <h2 class="label">Which file do I need?</h2>
     <div>
       <table>
         <tr><td>To change colours</td><td>A <a href="#theme">theme file</a>.</td></tr>
-        <tr><td>To hide or restyle things</td><td>A <a href="#plugin">plugin file</a> with <a href="#rules">rules</a>. No code.</td></tr>
-        <tr><td>To do anything else</td><td>A plugin file plus a <a href="#script">script</a>.</td></tr>
+        <tr><td>Anything else</td><td>A <a href="#psl">plugin</a>, written in PSL.</td></tr>
       </table>
     </div>
   </div>
@@ -72,234 +71,137 @@
     </div>
   </div>
 
-  <div class="row" id="plugin">
-    <h2 class="label">Plugin file</h2>
+  <div class="row" id="psl">
+    <h2 class="label">Plugin<br><span class="tier">PSL</span></h2>
     <div>
-      <p>One file, <code>plugins/quiet.json</code>. This describes the plugin: its name, its settings, and what it does.</p>
-<pre>{
-  "id": "quiet",
-  "name": "Quiet",
-  "description": "Hides the typing line.",
-  "version": "1.0.0",
-  "authors": ["Your name"],
-  "settings": [ ],
-  "rules": [ ]
-}</pre>
-      <ul>
-        <li><code>id</code> must be the same as the file name.</li>
-        <li><code>settings</code> are the options the user sees. <a href="#settings">Below.</a></li>
-        <li><code>rules</code> are what the plugin does. <a href="#rules">Below.</a></li>
-        <li>If rules aren't enough, add a <a href="#script">script</a> called <code>plugins/quiet.js</code> next to it.</li>
-      </ul>
+      <p>Plugins are written in PSL, the Pillar Smart Language: a list of plain lines that can only name what's in the <a href="#pcc">PCC</a>. Pillar reads every line, checks it, and carries it out. A plugin never runs code of its own, so it can't reach the internet, your account or anything else Pillar doesn't allow.</p>
+      <p>One file, <code>member-count.psl</code>:</p>
+<pre># Lines starting with # are notes for people.
+plugin "Member Count"
+about "Shows a server's online and total member counts next to its name."
+version 2.0.0
+by "Your name"
+
+choice show "Next to the server name"
+option show "both" "Online and members" default
+option show "off" "Off"
+
+switch chatHeader "Discord's member count in the chat header" on
+describe chatHeader "Turns on Discord's own count under the channel name"
+
+show chat-header-member-count if $chatHeader
+add "  ·  {server.online} online / {server.members}" after {server.name} if $show is "both"</pre>
+
+      <h3>About the plugin</h3>
+      <table class="ref">
+        <tr><td>plugin "Name"</td><td>Its name. Required.</td></tr>
+        <tr><td>about "…"</td><td>One or two sentences, shown in the store.</td></tr>
+        <tr><td>version 1.0.0</td><td>Required. Raise it when you change the plugin, so devices update.</td></tr>
+        <tr><td>by "Name"</td><td>Credit. Required; repeat for several authors.</td></tr>
+        <tr><td>note "…"</td><td>Something worth knowing, shown on its page.</td></tr>
+      </table>
+
+      <h3>Settings</h3>
+      <table class="ref">
+        <tr><td>switch key "Label" on</td><td>A switch, on or off to start with.</td></tr>
+        <tr><td>choice key "Label"</td><td>A list to pick from. Add its options below it.</td></tr>
+        <tr><td>option key value "Label" default</td><td>One option of a choice. The value is "text" or a number. Mark one <code>default</code>.</td></tr>
+        <tr><td>button key "Label"</td><td>A button. Say what it does with <code>on key do …</code>.</td></tr>
+        <tr><td>describe key "…"</td><td>A line of explanation under a setting.</td></tr>
+      </table>
+
+      <h3>What it does</h3>
+      <table class="ref">
+        <tr><td>hide part</td><td>Stops that part of Discord showing. <a href="#parts">Parts</a>.</td></tr>
+        <tr><td>show part</td><td>Switches on something Discord has but keeps off.</td></tr>
+        <tr><td>text effect value</td><td>Changes Discord's text: font, size, colour and more. <a href="#text-effects">Effects</a>.</td></tr>
+        <tr><td>add "…" after {data}</td><td>Adds text after a piece of data wherever Discord shows it. The text can include more <a href="#data">data</a>.</td></tr>
+        <tr><td>on button do action</td><td>Pillar does the <a href="#actions">action</a> when the button is pressed, and says what happened.</td></tr>
+      </table>
+      <p>A value can be a setting: <code>text size $scale</code> uses whatever the <code>scale</code> choice is set to.</p>
+
+      <h3>Only sometimes</h3>
+      <p>End any line with <code>if</code> to apply it only while settings say so:</p>
+<pre>hide gift-button if $gift
+text size 1.2 if not $compact
+add " ({server.members})" after {server.name} if $show is "members" and $counts</pre>
+      <p>Changing a setting applies straight away.</p>
+
+      <h3>When it isn't right</h3>
+      <p>The store's check reads your plugin and says what's wrong, by line: an unknown part, a font Pillar doesn't have, a setting that doesn't exist. Nothing is listed until every line passes.</p>
     </div>
   </div>
 
-  <div class="row" id="settings">
-    <h2 class="label">Settings</h2>
+  <div class="row" id="pcc">
+    <h2 class="label">PCC</h2>
     <div>
-      <p>Each setting is one entry in the <code>settings</code> list. Pillar draws it and remembers what the user picked. There are three kinds.</p>
-
-      <h3>A switch</h3>
-<pre>{ "key": "typing", "label": "Hide the typing line",
-  "type": "switch", "default": true }</pre>
-
-      <h3>A choice</h3>
-<pre>{ "key": "colour", "label": "Colour", "type": "select",
-  "default": "#b48cff",
-  "options": [
-    { "label": "Lavender", "value": "#b48cff" },
-    { "label": "Mint", "value": "#7ee2b8" }
-  ] }</pre>
-
-      <h3>A button</h3>
-<pre>{ "key": "clear", "label": "Clear my saved notes",
-  "type": "action" }</pre>
-      <p>A button needs a script. Pressing it runs the function with the same name in the script's <code>actions</code>. <a href="#button">Example.</a></p>
-
-      <p><code>key</code> is the name you use to refer to the setting from a rule or a script. You can add <code>"description"</code> to any of them for a second line of smaller text.</p>
-    </div>
-  </div>
-
-  <div class="row" id="rules">
-    <h2 class="label">Rules</h2>
-    <div>
-      <p>Each rule is one entry in the <code>rules</code> list and does one thing.</p>
-
-      <h3>Hide something</h3>
-<pre>{ "hide": "typing-indicator" }</pre>
-
-      <h3>Hide something only while a switch is on</h3>
-<pre>{ "hide": "typing-indicator", "when": "typing" }</pre>
-      <p><code>when</code> is the <code>key</code> of a switch setting. It works on any rule.</p>
-
-      <h3>Turn on something Discord keeps off</h3>
-<pre>{ "show": "chat-header-member-count" }</pre>
-
-      <h3>Restyle all text</h3>
-<pre>{ "textStyle": { "letterSpacing": 0.5 } }</pre>
-      <p>You can set <code>color</code>, <code>fontFamily</code>, <code>fontWeight</code>, <code>fontStyle</code>, <code>letterSpacing</code> and <code>textTransform</code>.</p>
-
-      <h3>Use the user's choice in a style</h3>
-<pre>{ "textStyle": { "color": "$colour" } }</pre>
-      <p>A value starting with <code>$</code> means "whatever the user picked for that setting". Here it's the <code>colour</code> choice from above.</p>
-
-      <h3 id="targets">What you can hide or show</h3>
-      <p>These are the names rules understand. All of them can be hidden, except the one marked show.</p>
-      <h3>Chat</h3>
-      <table>
-        <tr><td><code>gift-button</code></td><td>The gift button in the message box.</td></tr>
-        <tr><td><code>voice-message-button</code></td><td>The microphone button in the message box.</td></tr>
-        <tr><td><code>typing-indicator</code></td><td>The "someone is typing" line.</td></tr>
-        <tr><td><code>chat-nudges</code></td><td>Banners above the message box suggesting notifications or double-tap reactions.</td></tr>
-        <tr><td><code>sticker-greeting</code></td><td>The wave sticker suggestion in a new direct message.</td></tr>
-        <tr><td><code>jump-to-present</code></td><td>The button that jumps to the newest message.</td></tr>
-        <tr><td><code>new-messages-bar</code></td><td>The "new messages since" bar at the top of a chat.</td></tr>
-        <tr><td><code>chat-header-member-count</code></td><td>A member count under the channel name. <b>Show</b>, not hide.</td></tr>
+      <p>The Pillar Classifier Collection: everything a plugin can name. Each entry is built into Pillar and reviewed once, for every plugin to use. Something missing? Ask for it on the <a href="https://github.com/adynt8/prism-store">store</a>; adding to the PCC is how Pillar grows.</p>
+      <h3 id="parts">Parts: hide or show</h3>
+      <table class="ref">
+        <tr><td>hide gift-button</td><td>The gift button in the message box.<br><span class="where">iPhone, Mac, Windows</span></td></tr>
+        <tr><td>hide nameplates</td><td>Decorative backgrounds behind names in lists.<br><span class="where">iPhone, Mac, Windows</span></td></tr>
+        <tr><td>hide avatar-decorations</td><td>Frames and effects around profile pictures.<br><span class="where">iPhone, Mac, Windows</span></td></tr>
+        <tr><td>hide profile-effects</td><td>Animated effects on profiles.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide server-tags</td><td>Server tags next to names.<br><span class="where">iPhone, Mac, Windows</span></td></tr>
+        <tr><td>hide typing-indicator</td><td>The &quot;someone is typing&quot; line.<br><span class="where">iPhone, Mac, Windows</span></td></tr>
+        <tr><td>show chat-header-member-count</td><td>Discord's own member count under the channel name, normally off.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide shop-button</td><td>The shop button on your own profile tab.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide nitro-upsells</td><td>Nitro offers around the app.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide orbs-balance</td><td>The Orbs balance.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide wishlists</td><td>Wishlist suggestions on profiles.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide tips</td><td>Pop-up tips that point at new features.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide new-badges</td><td>&quot;NEW&quot; labels on features.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide chat-nudges</td><td>Banners above the message box.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide sticker-greeting</td><td>The wave sticker suggestion in a new direct message.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide voice-message-button</td><td>The microphone button in the message box.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide jump-to-present</td><td>The button that jumps to the newest message.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide new-messages-bar</td><td>The &quot;new messages since&quot; bar.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide unread-bars</td><td>Unread pills at the edges of lists.<br><span class="where">iPhone, Mac, Windows</span></td></tr>
+        <tr><td>hide create-server-button</td><td>The add-a-server button.<br><span class="where">iPhone, Mac, Windows</span></td></tr>
+        <tr><td>hide activity-status</td><td>&quot;Playing…&quot; lines in member lists.<br><span class="where">iPhone, Mac, Windows</span></td></tr>
+        <tr><td>hide activity-cards</td><td>Game and music cards on profiles.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide leaderboard-badges</td><td>Leaderboard badges in member lists.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide profile-badges</td><td>Badges on profiles.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide custom-status</td><td>Custom statuses on profiles.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide profile-connections</td><td>Connected accounts on profiles.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide profile-mutuals</td><td>Mutual friends and servers on profiles.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>hide join-dates</td><td>Join dates on profiles.<br><span class="where">iPhone</span></td></tr>
       </table>
-      <h3>Lists</h3>
-      <table>
-        <tr><td><code>nameplates</code></td><td>Decorative backgrounds behind names.</td></tr>
-        <tr><td><code>unread-bars</code></td><td>The "new unreads" pills at the edges of the channel and server lists.</td></tr>
-        <tr><td><code>create-server-button</code></td><td>The add-a-server button at the end of the server list.</td></tr>
-        <tr><td><code>activity-status</code></td><td>The "Playing…" line under names in member lists.</td></tr>
-        <tr><td><code>leaderboard-badges</code></td><td>Leaderboard winner badges in member lists.</td></tr>
+      <h3 id="text-effects">Text: text &lt;effect&gt; &lt;value&gt;</h3>
+      <table class="ref">
+        <tr><td>text font</td><td>The typeface. Code stays monospaced and bold stays bold..<br><span class="where">iPhone, Mac, Windows</span></td></tr>
+        <tr><td>text size</td><td>Scales text, e.g. 1.1 for 10% bigger (0.5 to 2).<br><span class="where">iPhone, Mac, Windows</span></td></tr>
+        <tr><td>text color</td><td>Colour for text that has none of its own.<br><span class="where">iPhone, Mac, Windows</span></td></tr>
+        <tr><td>text weight</td><td>normal or bold.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>text case</td><td>normal, upper or lower.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>text spacing</td><td>Letter spacing, -2 to 4.<br><span class="where">iPhone</span></td></tr>
       </table>
-      <h3>People and profiles</h3>
-      <table>
-        <tr><td><code>avatar-decorations</code></td><td>Frames around avatars.</td></tr>
-        <tr><td><code>profile-effects</code></td><td>Animated effects on profiles.</td></tr>
-        <tr><td><code>server-tags</code></td><td>Small server badges next to names.</td></tr>
-        <tr><td><code>profile-badges</code></td><td>The row of badges on profiles.</td></tr>
-        <tr><td><code>custom-status</code></td><td>The custom status bubble on other people's profiles.</td></tr>
-        <tr><td><code>activity-cards</code></td><td>Game and music cards on profiles.</td></tr>
-        <tr><td><code>profile-connections</code></td><td>Connected accounts on profiles.</td></tr>
-        <tr><td><code>profile-mutuals</code></td><td>Mutual friends and servers on profiles.</td></tr>
-        <tr><td><code>join-dates</code></td><td>"Member since" and "friends since" dates.</td></tr>
+      <p class="note">Fonts: System, Avenir Next, Futura, Gill Sans, Georgia, Baskerville, Chalkboard SE, Menlo, American Typewriter, Courier New, Helvetica Neue, Palatino, Times New Roman, Verdana, Trebuchet MS, Segoe UI.</p>
+      <h3 id="data">Data: {name} in added text</h3>
+      <table class="ref">
+        <tr><td>{server.name}</td><td>The name of the server you're looking at.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>{server.members}</td><td>Its member count, like 12,345.<br><span class="where">iPhone</span></td></tr>
+        <tr><td>{server.online}</td><td>How many of them are online.<br><span class="where">iPhone</span></td></tr>
       </table>
-      <h3>Shop and promotions</h3>
-      <table>
-        <tr><td><code>nitro-upsells</code></td><td>Nitro offers and badges on your profile and in settings.</td></tr>
-        <tr><td><code>shop-button</code></td><td>The shop button on your own profile tab.</td></tr>
-        <tr><td><code>orbs-balance</code></td><td>The Orbs balance on your profile.</td></tr>
-        <tr><td><code>wishlists</code></td><td>Wishlist suggestions on profiles.</td></tr>
-        <tr><td><code>tips</code></td><td>Pop-up tips that point at new features.</td></tr>
-        <tr><td><code>new-badges</code></td><td>The "NEW" labels on features.</td></tr>
+      <h3 id="actions">Actions: on &lt;button&gt; do &lt;action&gt;</h3>
+      <table class="ref">
+        <tr><td>mark-all-read</td><td>Marks every unread channel as read.<br><span class="where">iPhone, Mac, Windows</span></td></tr>
       </table>
-      <p class="gap note">Want one that isn't here? Open an issue on <a href="https://github.com/adynt8/prism-store">prism-store</a>.</p>
-    </div>
-  </div>
-
-  <div class="row" id="script">
-    <h2 class="label">Script</h2>
-    <div>
-      <p>A script is for what rules can't do. It's one file, <code>plugins/quiet.js</code>, and it always has this shape:</p>
-<pre>var __prismPlugin = { default: {
-  start(api) {
-    // runs when the plugin is switched on
-  }
-} };</pre>
-      <p>Everything you do goes through <code>api</code>. When the plugin is switched off, Pillar undoes all of it for you. When a setting changes, Pillar restarts the plugin.</p>
-      <p>Scripts are written for one platform. Add <code>"platforms": ["ios"]</code> to the plugin file so people know where it works.</p>
-
-      <h3>Read a setting</h3>
-<pre>var colour = api.setting("colour");</pre>
-
-      <h3>Hide or show a part of Discord</h3>
-<pre>api.ui.hide("gift-button");
-api.ui.show("chat-header-member-count");</pre>
-      <p>The same names as <a href="#targets">in rules</a>.</p>
-
-      <h3>Change all text</h3>
-<pre>api.ui.addTextTransform(function (props) {
-  return Object.assign({}, props, {
-    style: [props.style, { letterSpacing: 0.5 }]
-  });
-});</pre>
-      <p>Your function is given each piece of text as it's about to be drawn, and returns what it should be instead. <code>props.children</code> is the text itself, and <code>props.style</code> is how it looks.</p>
-
-      <h3>Show a message</h3>
-<pre>api.ui.alert("Quiet", "All done.");</pre>
-
-      <h3 id="button">Run something when a button is pressed</h3>
-<pre>var __prismPlugin = { default: {
-  actions: {
-    clear(api) {
-      api.storage.delete("notes");
-      api.ui.alert("Quiet", "Notes cleared.");
-    }
-  }
-} };</pre>
-      <p><code>clear</code> matches the <code>key</code> of the button setting.</p>
-
-      <h3>Remember something</h3>
-<pre>api.storage.set("notes", "hello");
-var notes = api.storage.get("notes", "");</pre>
-      <p>Saved on the phone, separately for each plugin. The second value in <code>get</code> is what you get back if nothing was saved.</p>
-
-      <h3>Write to the log</h3>
-<pre>api.logger.info("Started with colour", colour);</pre>
-      <p>Lines go to <code>prism.log</code> in the Prism folder on the phone, which is where to look when something isn't working.</p>
     </div>
   </div>
 
   <div class="row" id="privacy">
     <h2 class="label">Privacy labels</h2>
     <div>
-      <p>Every listed plugin shows a short list of what it does and what it can see, before anyone installs it:</p>
+      <p>Every plugin shows what it does and what it can see before anyone installs it. You don't write these: Pillar works them out from your plugin's lines, so they always match what it does.</p>
       <table>
-        <tr><td>No code</td><td>A rules plugin. It can't run anything of its own.</td></tr>
-        <tr><td>Runs code</td><td>It has a script, read by a reviewer.</td></tr>
-        <tr><td>Changes how text looks</td><td>Restyles text without reading what it says.</td></tr>
-        <tr><td>Reads text on your screen</td><td>Its script looks at text to decide what to change.</td></tr>
-        <tr><td>Reads from Discord: …</td><td>Which of Discord's data it looks at, in plain words.</td></tr>
+        <tr><td>No code</td><td>On every plugin: it's PSL, and Pillar carries it out.</td></tr>
+        <tr><td>Hides or shows parts of Discord</td><td>It uses <code>hide</code> or <code>show</code>.</td></tr>
+        <tr><td>Changes how text looks</td><td>It uses <code>text</code>, without reading what the text says.</td></tr>
+        <tr><td>Reads from Discord: …</td><td>Which data it uses in added text, in plain words.</td></tr>
         <tr><td>Acts only when you press its button</td><td>It has a button that does something in Discord.</td></tr>
-        <tr><td>Nothing leaves your device</td><td>On every listed plugin: none may connect to the internet.</td></tr>
+        <tr><td>Nothing leaves your device</td><td>On every plugin: PSL can't connect to anything.</td></tr>
       </table>
-      <p class="gap">You don't write these. They're worked out from your files when the plugin is listed, so they always match what the plugin actually does. If you change the script, the labels change with it.</p>
-      <p>The same check decides whether a plugin can be listed at all. A script is refused if it:</p>
-      <ul>
-        <li>connects to the internet, opens links or uses the clipboard;</li>
-        <li>builds or loads more code while running;</li>
-        <li>reaches around <code>api</code> to get at Discord or Pillar directly;</li>
-        <li>reads Discord data by a name that isn't written out plainly, or data that has no plain description yet;</li>
-        <li>contains encoded or scrambled text, or mentions tokens or passwords;</li>
-        <li>does something in Discord without a button for the user to press.</li>
-      </ul>
-      <p class="note">The check reads your code; it isn't a guarantee on its own. A person still reads every script before it's listed.</p>
-
-      <h3>While a script runs</h3>
-      <p>Scripts are off for a user until they turn on "Plugins that run code"; plugins made only of rules always run. Once a script is running, Pillar watches it. A script that asks for the user's Discord login, makes a network request, opens a socket or opens a link is refused, stopped at once and can't be turned back on in that version. Searching for the part of Discord that holds the login simply finds nothing.</p>
-      <p>Saving with <code>api.storage</code> and writing with <code>api.logger</code> are fine; they aren't network access.</p>
-    </div>
-  </div>
-
-  <div class="row" id="advanced">
-    <h2 class="label">Advanced</h2>
-    <div>
-      <p>Most plugins never need this section. These reach into Discord directly, so they depend on one version of Discord and can break when it updates.</p>
-
-      <h3>Change one specific part of Discord</h3>
-<pre>api.ui.addPropsTransform("GuildChannelHeader", function (props) {
-  return Object.assign({}, props, { isGuildMemberCountVisible: true });
-});
-
-api.ui.hideComponent("Nameplate");</pre>
-      <p>The names are Discord's own. Find them with Record screens, as described in the <a href="guide.html">guide</a>.</p>
-
-      <h3>Read Discord's data</h3>
-<pre>var counts = api.metro.find(api.filters.byStoreName("GuildMemberCountStore"));
-var members = counts.getMemberCount(serverId);</pre>
-      <p><code>find</code> gives you nothing if that part of Discord hasn't loaded yet. <code>api.metro.waitFor(filter)</code> waits for it instead. <code>api.filters.byProps("a", "b")</code> finds a piece of Discord by the names of things it contains.</p>
-
-      <h3>Run your code around one of Discord's functions</h3>
-<pre>api.patcher.after(thing, "render", function (args, result) {
-  return result;   // or something else to use instead
-});</pre>
-      <p><code>before</code> runs first and can change the arguments. <code>after</code> can change the result. <code>instead</code> replaces the function and is given the original to call. If your code throws, Pillar logs it and Discord carries on as normal.</p>
-
-      <h3>After waiting for something</h3>
-<pre>if (!api.active) return;</pre>
-      <p>If your script waits (for data to load, say), the plugin might have been switched off in the meantime. Check before doing more.</p>
     </div>
   </div>
 
