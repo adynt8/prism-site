@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security · Pillar</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="What Pillar does, what it never does, and how to check for yourself.">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="security.css">
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a class="home" href="./"><img src="logo.svg" alt="">Pillar</a>
+    <nav><a href="gallery.html">Gallery</a><a href="install.html">Install</a><a href="guide.html">Guide</a><a href="api.html">API</a><a href="security.html">Security</a><a href="account.html">Account</a></nav>
+  </div>
+
+  <h1 class="small">Security</h1>
+  <p class="intro">What Pillar does, what it never does, and how to check for yourself.</p>
+
+  <div class="row">
+    <h2 class="label">Never</h2>
+    <ol class="reasons">
+      <li><b>Your login.</b> Pillar never reads, stores or sends your Discord token or password. Its guard hides the token from plugins and turns off any that reach for it.</li>
+      <li><b>Acting as you.</b> Pillar never sends messages, joins servers or does anything on its own. The only change it makes to your account is marking channels read, and only when you press that button.</li>
+      <li><b>Code from the store.</b> Store plugins are written in PSL, a list of things for Pillar to do. None of them can run code of their own.</li>
+      <li><b>Tracking.</b> No analytics and no crash reports. Diagnostics stay on your device unless you send them yourself.</li>
+    </ol>
+  </div>
+
+  <div class="row">
+    <h2 class="label">Where it connects</h2>
+    <div>
+      <table class="ref">
+        <tr><td>raw.githubusercontent.com</td><td>Pillar's signed builds and the store list. On Mac and Windows the loader refuses any other address for these.</td></tr>
+        <tr><td>uixhvwzeouzxmeftwmdd.supabase.co</td><td>Your Pillar account, only if you sign in.</td></tr>
+        <tr><td>getpillar.dev</td><td>The page your browser opens after signing in.</td></tr>
+        <tr><td>Picture addresses</td><td>Only if your theme has a background picture. Fetched with no cookies and no referrer.</td></tr>
+      </table>
+      <p class="gap16">Nothing else. Discord keeps talking to Discord as it always does; Pillar adds nothing to that.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <h2 class="label">Your account</h2>
+    <div>
+      <p>An account is optional. Signing in goes through Discord's own authorisation page, which tells Pillar's account service your Discord name, ID, picture and email address. It never sees your Discord login. The access Discord grants with it is thrown away as soon as it arrives.</p>
+      <p>The account holds one thing: your Pillar settings (your theme, your own themes, and which plugins you use with their options). Themes you submit to the store are kept too, for review. The database rules:</p>
+<table class="ref">
+        <tr><td>prism_settings</td><td>Read, add, change and delete only your own.</td></tr>
+        <tr><td>theme_submissions</td><td>Anyone can read published themes. Everything else goes through checked functions.</td></tr>
+      </table>
+      <p class="gap16">Signing out on a device removes the sign-in from it. Deleting your settings removes them from the account.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <h2 class="label">Signed updates</h2>
+    <div>
+      <p>Every build and every store list is signed with Pillar's key (ECDSA P-256). The apps and loaders hold the public half and refuse anything it didn't sign, or anything older than what they already have. The private half lives only in the release workflow; it isn't on anyone's computer.</p>
+      <p class="key">049abd303d23163c0d91c14dfe6494897b6bba29fb27ce5eb8a8eaedf59b3b22808314da7bccc03de7fa91a022e653e4ec4237b07485923352fa1c640b312f1d18</p>
+      <p class="gap16">The <a href="releases.html">releases page</a> lists every release ever published and checks each one in your browser.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <h2 class="label">Read it</h2>
+    <div>
+      <p>The code that runs inside Discord is public, exactly as shipped: <a href="https://github.com/adynt8/prism-builds/blob/main/prism.js">prism.js</a> for iPhone and <a href="https://github.com/adynt8/prism-builds/blob/main/prism-desktop.js">prism-desktop.js</a> for Mac and Windows. It's compacted but not hidden; any code formatter makes it readable.</p>
+      <p>The parts that enforce the rules above are open source: the <a href="https://github.com/adynt8/prism-loader">loader</a> (the iPhone library and the desktop loader, which check signatures and limit where Pillar can connect) and the <a href="https://github.com/adynt8/prism-store">store</a>, where every plugin can be read line by line.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <h2 class="label">Check it</h2>
+    <div>
+      <p><b>Watch the traffic.</b> Run Discord through a proxy such as Proxyman (iPhone and Mac) or Charles, or watch it with Little Snitch on Mac. Pillar's requests only go to the addresses above.</p>
+      <p><b>Try the guard.</b> In Discord, open Pillar, then Safety, and install the guard tester. Each of its buttons tries something a bad plugin would, and the guard stops each one.</p>
+      <p><b>Check the releases.</b> The <a href="releases.html">releases page</a> verifies every signature, and can compare the newest files with what was signed.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <h2 class="label">Report a problem</h2>
+    <div>
+      <p>Email <a href="mailto:security@getpillar.dev">security@getpillar.dev</a>. Please give us a chance to fix it before telling others. Our <a href=".well-known/security.txt">security.txt</a> has the details.</p>
+    </div>
+  </div>
+
+  <footer>Pillar is an independent project. It isn't affiliated with or endorsed by Discord.</footer>
+</div>
+</body>
+</html>

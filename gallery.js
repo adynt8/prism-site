@@ -5,8 +5,6 @@
   "use strict";
 
   var STORE = "https://raw.githubusercontent.com/adynt8/prism-builds/main/store/store.json";
-  // Pillar's public signing key (the same one the apps and loaders hold).
-  var KEY = "049abd303d23163c0d91c14dfe6494897b6bba29fb27ce5eb8a8eaedf59b3b22808314da7bccc03de7fa91a022e653e4ec4237b07485923352fa1c640b312f1d18";
   var HEX = /^#[0-9a-fA-F]{6}$/;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -16,32 +14,6 @@
     if (text !== undefined) n.textContent = text;
     return n;
   }
-  function bytes(hex) {
-    var out = new Uint8Array(hex.length / 2);
-    for (var i = 0; i < out.length; i++) out[i] = parseInt(hex.substr(i * 2, 2), 16);
-    return out;
-  }
-  function hex(buf) {
-    return Array.prototype.map.call(new Uint8Array(buf), function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("");
-  }
-
-  /** A DER ECDSA signature as the 64 raw bytes WebCrypto wants. */
-  function derToRaw(der) {
-    var i = 2;
-    if (der[1] & 0x80) i += der[1] & 0x7f;
-    var out = new Uint8Array(64);
-    for (var part = 0; part < 2; part++) {
-      if (der[i] !== 0x02) throw new Error("bad signature");
-      var len = der[i + 1];
-      var v = der.subarray(i + 2, i + 2 + len);
-      while (v.length > 32 && v[0] === 0) v = v.subarray(1);
-      if (v.length > 32) throw new Error("bad signature");
-      out.set(v, part * 32 + (32 - v.length));
-      i += 2 + len;
-    }
-    return out;
-  }
-
   /** The list, if Pillar signed it. Throws otherwise. */
   async function signedList() {
     var t = "?t=" + Date.now();
@@ -49,13 +21,9 @@
     if (!got[0].ok || !got[1].ok) throw new Error("the store didn't answer");
     var data = new Uint8Array(await got[0].arrayBuffer());
     var sig = JSON.parse(await got[1].text());
-    var sha = hex(await crypto.subtle.digest("SHA-256", data));
-    if (!sig || sig.v !== 1 || sig.platform !== "store" || sig.sha256 !== sha) throw new Error("the list doesn't match its signature");
-    var statement = new TextEncoder().encode("prism-update-v1\nstore\n" + sig.seq + "\n" + sha + "\n");
-    var key = await crypto.subtle.importKey("raw", bytes(KEY), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
-    var der = Uint8Array.from(atob(sig.sig), function (c) { return c.charCodeAt(0); });
-    var ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, derToRaw(der), statement);
-    if (!ok) throw new Error("the signature isn't Pillar's");
+    var sha = await PillarSigned.sha256(data);
+    if (!sig || sig.sha256 !== sha) throw new Error("the list doesn't match its signature");
+    if (!(await PillarSigned.signatureOk(sig, "store"))) throw new Error("the signature isn't Pillar's");
     return { list: JSON.parse(new TextDecoder().decode(data)), seq: sig.seq };
   }
 

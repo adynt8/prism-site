@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Releases · Pillar</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Every signed Pillar release, checked in your browser.">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="security.css">
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a class="home" href="./"><img src="logo.svg" alt="">Pillar</a>
+    <nav><a href="gallery.html">Gallery</a><a href="install.html">Install</a><a href="guide.html">Guide</a><a href="api.html">API</a><a href="security.html">Security</a><a href="account.html">Account</a></nav>
+  </div>
+
+  <h1 class="small">Releases</h1>
+  <p class="aside" id="status" role="status">Checking signatures…</p>
+
+  <div class="row">
+    <h2 class="label">iPhone</h2>
+    <div id="ios" class="wide">Loading…</div>
+  </div>
+
+  <div class="row">
+    <h2 class="label">Mac and Windows</h2>
+    <div id="desktop" class="wide">Loading…</div>
+  </div>
+
+  <div class="row">
+    <h2 class="label">Store list</h2>
+    <div id="store" class="wide">Loading…</div>
+  </div>
+
+  <div class="row">
+    <h2 class="label">How it works</h2>
+    <div>
+      <p>Every release is a public commit to <a href="https://github.com/adynt8/prism-builds/commits/main">adynt8/prism-builds</a>, so the list can only grow. A build given to one person and not the rest wouldn't be on it.</p>
+      <p>Each one carries a number that only goes up. The apps refuse anything older than what they already have, so an old build can't be passed off as new.</p>
+      <p>This page checks each signature against the key on the <a href="security.html">Security</a> page. <b>Check the file</b> downloads the newest one and compares it with what was signed.</p>
+    </div>
+  </div>
+
+  <footer>Pillar is an independent project. It isn't affiliated with or endorsed by Discord.</footer>
+</div>
+<script src="signed.js"></script>
+<script src="releases.js"></script>
+</body>
+</html>
