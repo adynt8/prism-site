@@ -145,7 +145,30 @@
     });
   }
 
-  window.PrismAccount = { finishWebSignIn: finishWebSignIn, beginSignIn: beginSignIn, readSession: readSession, rpc: rpc, signOutLocal: function () { writeSession(null); } };
+  /** The account's synced settings (what every device follows), or a fresh one. */
+  function loadDoc() {
+    return token().then(function (s) {
+      return call("/rest/v1/prism_settings?select=data&user_id=eq." + encodeURIComponent(s.userId), { token: s.accessToken }).then(function (rows) {
+        var d = rows && rows[0] && rows[0].data;
+        if (d && d.v === 1) return d;
+        return { v: 1, savedAt: "", app: "web", prefs: { theme: null, experiments: false, splash: true }, customThemes: [], plugins: [] };
+      });
+    });
+  }
+  /** Saves it; every signed-in device takes it in within a minute or two. */
+  function saveDoc(d) {
+    d.savedAt = new Date().toISOString();
+    return token().then(function (s) {
+      return call("/rest/v1/prism_settings?on_conflict=user_id", {
+        method: "POST",
+        token: s.accessToken,
+        prefer: "resolution=merge-duplicates,return=minimal",
+        body: { user_id: s.userId, data: d, updated_at: d.savedAt },
+      });
+    });
+  }
+
+  window.PrismAccount = { finishWebSignIn: finishWebSignIn, beginSignIn: beginSignIn, readSession: readSession, rpc: rpc, loadDoc: loadDoc, saveDoc: saveDoc, signOutLocal: function () { writeSession(null); } };
 
   var root = document.getElementById("account");
   if (!root) return; // signed-in.html only needs the function above.

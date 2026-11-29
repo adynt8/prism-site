@@ -29,3 +29,9 @@
   .privacy { margin: 8px 0 0; padding-left: 18px; }
   .privacy li { margin: 4px 0; }
   .privacy li span { display: block; color: #6b675d; font-size: 14px; }
+  button.add { font: inherit; font-size: 14px; padding: 3px 12px; border: 1px solid #1b1a17; background: none; color: #1b1a17; cursor: pointer; }
+  button.add:hover:not(:disabled) { background: #1b1a17; color: #f3efe6; }
+  button.add:disabled { opacity: .55; cursor: default; }
+  .theme figcaption button.add { margin-top: 6px; display: block; }
+  .plugin .head button.add { margin-left: auto; }
+  #you { margin-top: 6px; }

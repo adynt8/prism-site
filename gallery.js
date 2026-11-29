@@ -157,6 +157,85 @@
 
   // ---------------------------------------------------------------- page
 
+  // ---------------------------------------------------------------- your devices
+  //
+  // Signed in, the gallery can put a theme or plugin on all your devices: it
+  // changes the account's synced settings, which every device with sync on
+  // takes in. Nothing is installed from here; each device installs from the
+  // same signed list, pinned to the reviewed code.
+
+  var A = window.PrismAccount;
+  var signedIn = !!(A && A.readSession());
+  var doc = null;
+  var buttons = [];
+
+  function mineChanged() {
+    buttons.forEach(function (b) { b.refresh(); });
+  }
+
+  function change(work, button) {
+    button.disabled = true;
+    A.loadDoc()
+      .then(function (d) {
+        work(d);
+        return A.saveDoc(d).then(function () { doc = d; });
+      })
+      .then(
+        function () {
+          $("you").textContent = "Saved. Your devices pick it up within a minute or two, or when you next open Discord.";
+          mineChanged();
+        },
+        function (e) {
+          $("you").textContent = "Couldn't save: " + ((e && e.message) || e);
+          button.disabled = false;
+        },
+      );
+  }
+
+  function themeButton(t) {
+    var b = el("button", "add");
+    b.type = "button";
+    b.refresh = function () {
+      var using = !!doc && doc.prefs && doc.prefs.theme === t.id;
+      b.textContent = using ? "In use" : "Use";
+      b.disabled = using;
+      b.setAttribute("aria-label", (using ? "In use: " : "Use ") + t.name);
+    };
+    b.addEventListener("click", function () {
+      change(function (d) {
+        d.prefs = d.prefs || {};
+        d.prefs.theme = t.id;
+        d.prefs.themeData = t;
+      }, b);
+    });
+    buttons.push(b);
+    b.refresh();
+    return b;
+  }
+
+  function pluginButton(m) {
+    var b = el("button", "add");
+    b.type = "button";
+    var has = function () {
+      return !!doc && (doc.plugins || []).some(function (p) { return p && p.id === m.id; });
+    };
+    b.refresh = function () {
+      b.textContent = has() ? "Remove" : "Add";
+      b.disabled = false;
+      b.setAttribute("aria-label", (has() ? "Remove " : "Add ") + m.name);
+    };
+    b.addEventListener("click", function () {
+      var adding = !has();
+      change(function (d) {
+        d.plugins = (d.plugins || []).filter(function (p) { return p && p.id !== m.id; });
+        if (adding) d.plugins.push({ id: m.id, enabled: true, settings: {} });
+      }, b);
+    });
+    buttons.push(b);
+    b.refresh();
+    return b;
+  }
+
   function show(store) {
     var list = store.list || {};
     var gone = list.blocked || {};
@@ -166,9 +245,15 @@
     plugins.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
     themes.forEach(function (t) {
       var card = themeCard(t);
-      if (card) $("themes").appendChild(card);
+      if (!card) return;
+      if (signedIn) card.querySelector("figcaption").appendChild(themeButton(t));
+      $("themes").appendChild(card);
     });
-    plugins.forEach(function (m) { $("plugins").appendChild(pluginItem(m)); });
+    plugins.forEach(function (m) {
+      var item = pluginItem(m);
+      if (signedIn) item.querySelector(".head").appendChild(pluginButton(m));
+      $("plugins").appendChild(item);
+    });
     var when = new Date(store.seq * 1000);
     $("signed").textContent = themes.length + " themes and " + plugins.length + " plugins. Signed by Pillar " + when.toLocaleDateString(undefined, { day: "numeric", month: "long" }) + ".";
   }
@@ -180,6 +265,16 @@
       $("signed").textContent = "Couldn't load the store: " + ((e && e.message) || e) + ". Nothing unchecked is shown.";
       $("signed").className = "aside problem";
     });
+  }
+  if (signedIn) {
+    $("you").textContent = "Signed in as " + A.readSession().name + ". Use and Add put things on all your devices.";
+    A.loadDoc().then(function (d) { doc = d; mineChanged(); }, function (e) { $("you").textContent = "Couldn't read your account: " + ((e && e.message) || e); });
+  } else {
+    $("you").textContent = "";
+    var link = el("a", "", "Sign in");
+    link.href = "account.html";
+    $("you").appendChild(link);
+    $("you").appendChild(document.createTextNode(" to add themes and plugins to all your devices from here."));
   }
   load(0);
 })();

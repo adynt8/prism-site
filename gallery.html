@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://raw.githubusercontent.com https://uixhvwzeouzxmeftwmdd.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gallery · Pillar</title>
@@ -21,6 +21,7 @@
 
   <h1 class="small">Gallery</h1>
   <p class="aside" id="signed" role="status">Loading the store…</p>
+  <p class="aside" id="you"></p>
 
   <div class="row">
     <h2 class="label" id="themes-label">Themes</h2>
@@ -39,10 +40,11 @@
   <div class="row">
     <h2 class="label">Get one</h2>
     <div>
-      <p>In Discord, open Pillar, then Themes or Plugins. Everything here is there too.</p>
+      <p>Signed in, press <b>Use</b> or <b>Add</b> and it appears on all your devices with sync on, within a minute or two. Or in Discord, open Pillar, then Themes or Plugins.</p>
     </div>
   </div>
 </div>
+<script src="account.js"></script>
 <script src="gallery.js"></script>
 </body>
 </html>
